@@ -6,9 +6,9 @@
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
-| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 核对记录见 deployment.json |
-| Surge | https://three-creeds-20261130-v6-gtstudy.surge.sh/ | 核对记录见 deployment.json |
-| Vercel | https://three-creeds-20261130-v6-gtstudy.vercel.app/ | 核对记录见 deployment.json |
+| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-01 已核对 |
+| Surge | https://three-creeds-20261130-v6-gtstudy.surge.sh/ | 2026-12-01 已核对 |
+| Vercel | https://three-creeds-20261130-v6-gtstudy.vercel.app/ | 2026-12-01 已核对 |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
@@ -21,6 +21,12 @@
 - 历史地图增加「地理与认信」模块，把罗马与阿奎莱亚、尼西亚与君士坦丁堡、迦克墩与拉丁西方接到洗礼、敬拜及中保三个研读主题。每组可定位、展开研读，并配三步记忆流程。
 - 滚动进度按可滚动高度变化时重新测量，减少滚动期间的布局读取。影片、在线底图与新增经文面板保留按需加载。
 - [V5 固定恢复版](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v5.0.0-20261114)及此前版本可随时检出。细化释义采用已列出的 CCI 及其余来源选读。
+
+### V6 验收（2026-12-01）
+
+- 公开站点各核对 30 项资源，并核对六份原典的 232 个单元。2026-11-30 复查对照的 155 个 CCI 网页，忽略排版空白后，232 个单元的字词和标点差异为 0。
+- 三站均用手机视口打开【罗9:11】并重复点击收起，再用【约壹1:5—2:2】核对跨章切换和经节边界。桌面浏览器用 320–1920 像素的七种视口检查七个页面，并重复展开地图、历史图解、视频和导航。测试记录见 [布局与交互](qa/v6-layout-report.json)、[线上浏览器](qa/v6-live-report.json)、[公开资源及原文](qa/v6-public-report.json)、[CCI 来源核对](qa/v6-source-recheck.json)。
+- [V6 固定发布版](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v6.0.0-20261130)保存验收源码和报告。网站内容提交为 `3fa0e44`，发布记录见 [deployment.json](deployment.json)。
 
 ## V5：年代证据、地图择源与笔记复习
 
@@ -96,6 +102,9 @@
 | V2 · 2026-10-17 | 三经主线、大字号、图解、互动、故事线和清洁阅读页 |
 | V2固定版 · 2026-10-21 | 保留V2验收源提交eba2811，标签与完整ZIP供恢复 |
 | V3 · 2026-10-21 | 四套主题、38组核心笔记、个人多样标记、闭卷回忆与新版部署 |
+| V4 · 2026-10-24 | 历史地图与文化独立页、底图切换、浮动导航 |
+| V5 · 2026-11-14 | 地图自动回退、历史研读链、短片及标记预设 |
+| V6 · 2026-11-30 | 地理与认信模块、《和合本修订版 2010》经文弹窗及滚动优化，2026-12-01 完成三站验收 |
 
 [V2固定发布版及完整源码ZIP](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v2.0.0-20261017-preserved-20261021)。恢复说明见 `releases/v2-preserved-20261021.md`。建议从标签建立新分支，不覆盖未保存修改：
 

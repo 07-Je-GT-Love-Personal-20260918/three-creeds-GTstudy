@@ -18,9 +18,14 @@ const meta=require('../deployment.json');
     const frame=await passageFrame.contentFrame();
     const verse=frame.locator('a[name="'+chapter+':'+firstVerse+'"]');
     await verse.waitFor({state:'attached',timeout:30000});
-    await verse.evaluate(node=>{
-     const bounds=node.getBoundingClientRect();
-     if(bounds.y < -3 || bounds.y > innerHeight) throw Error('Verse anchor outside the reading frame');
+    const provider=page.frames().find(candidate=>candidate.url()===query.href);
+    assert(provider,'the embedded reader navigated to the cited passage');
+    await provider.waitForFunction(anchor=>{
+     const node=document.getElementsByName(anchor)[0];
+     const y=node?.getBoundingClientRect().y;
+     return y>=-3 && y<=innerHeight;
+    },chapter+':'+firstVerse,{timeout:7000}).catch(error=>{
+     throw new Error(base+' could not position '+query.hash,{cause:error});
     });
     return frame;
    }

@@ -1,0 +1,29 @@
+[
+  {
+    "base": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/",
+    "version": "RCUV 2010",
+    "reference": "ROM 9:11",
+    "crossChapter": "1JN 1:5–2:2",
+    "liveText": true,
+    "repeatClickCloses": true,
+    "lensCards": 3
+  },
+  {
+    "base": "https://three-creeds-20261130-v6-gtstudy.surge.sh/",
+    "version": "RCUV 2010",
+    "reference": "ROM 9:11",
+    "crossChapter": "1JN 1:5–2:2",
+    "liveText": true,
+    "repeatClickCloses": true,
+    "lensCards": 3
+  },
+  {
+    "base": "https://three-creeds-20261130-v6-gtstudy.vercel.app/",
+    "version": "RCUV 2010",
+    "reference": "ROM 9:11",
+    "crossChapter": "1JN 1:5–2:2",
+    "liveText": true,
+    "repeatClickCloses": true,
+    "lensCards": 3
+  }
+]

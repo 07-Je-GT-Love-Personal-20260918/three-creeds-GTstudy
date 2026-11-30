@@ -9,9 +9,15 @@
   "vercelUrl": "https://three-creeds-20261130-v6-gtstudy.vercel.app/",
   "vercelStatus": "Published and verified via authenticated CLI; automatic publish requires renewed access",
   "releasePreserved": "v2.0.0-20261017-preserved-20261021",
-  "status": "V6 publication pending",
+  "status": "Published and verified on GitHub Pages, Surge and Vercel",
+  "verifiedDate": "2026-12-01",
+  "siteCommit": "3fa0e44f0e492183966494813987de19b5840d55",
+  "githubPagesRun": 46537739968,
+  "surgeRun": 46537740008,
+  "vercelDeployment": "3wPbJnDTFQUhp4TZeQzr97pjfov1",
+  "releaseTag": "v6.0.0-20261130",
   "sourceAudit": {
-    "date": "2026-11-14",
+    "date": "2026-11-30",
     "liveUrls": 155,
     "sections": 232,
     "mismatches": 0
