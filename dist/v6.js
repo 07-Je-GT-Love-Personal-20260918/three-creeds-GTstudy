@@ -16,11 +16,22 @@
     if (restoreFocus && trigger.isConnected) trigger.focus({preventScroll:true});
   }
   function display(link, chapter) {
-    const exact = chapter === Number(link.dataset.chapter);
-    const url = exact ? link.href : 'https://www.bible.com/bible/139/' + link.dataset.book + '.' + chapter + '.RCUV';
-    source.href = url;
-    publisher.href = 'https://rcuv.hkbs.org.hk/RCUV2/' + link.dataset.book + '/' + chapter + '/';
-    frame.src = location.protocol === 'https:' ? url : publisher.href;
+    const {book, fhlBook, firstverse, lastverse} = link.dataset;
+    const firstChapter = Number(link.dataset.chapter);
+    const lastChapter = Number(link.dataset.endchapter);
+    const firstVerse = chapter === firstChapter && firstverse ? firstverse : '1';
+    const url = new URL('https://bible.fhl.net/new/read.php');
+    url.search = new URLSearchParams({TABFLAG:'0', VERSION:'rcuv', chap:chapter, chineses:fhlBook});
+    if (firstverse && chapter === lastChapter) {
+      url.searchParams.set('sec', firstVerse === lastverse ? firstVerse : firstVerse + '-' + lastverse);
+    } else if (firstverse && chapter === firstChapter) {
+      // The reader clips the upper bound to the last verse of the chapter.
+      url.searchParams.set('sec', firstVerse + '-999');
+    }
+    url.hash = chapter + ':' + firstVerse;
+    source.href = url.href;
+    publisher.href = 'https://rcuv.hkbs.org.hk/RCUV2/' + book + '/' + chapter + '/';
+    frame.src = url.href;
     for (const button of choices.children) button.setAttribute('aria-pressed', Number(button.dataset.chapter) === chapter);
   }
   function open(link) {

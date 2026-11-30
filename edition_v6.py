@@ -24,6 +24,10 @@ BASE = 'https://www.bible.com/bible/139/'
 CHAPTERS = dict(zip(
     'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(),
     (50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22)))
+FHL_BOOKS = dict(zip(CHAPTERS, (
+    '創 出 利 民 申 書 士 得 撒上 撒下 王上 王下 代上 代下 拉 尼 斯 伯 詩 箴 傳 歌 賽 耶 哀 結 但 何 珥 摩 俄 拿 '
+    '彌 鴻 哈 番 該 亞 瑪 太 可 路 約 徒 羅 林前 林後 加 弗 腓 西 帖前 帖後 提前 提後 多 門 來 雅 彼前 彼後 約一 約二 約三 猶 啟'
+).split(), strict=True))
 
 def link(label, book, chapter, verse=None, end=None, last=None):
     start = f'{book}.{chapter}'
@@ -31,7 +35,14 @@ def link(label, book, chapter, verse=None, end=None, last=None):
         start += '.'+verse
     if end and verse and not last:
         start += '-'+end
-    return f'<a class="scripture-ref" data-book="{book}" data-chapter="{chapter}" data-endchapter="{end if end and (last or not verse) else chapter}" href="{BASE}{start}.RCUV" aria-expanded="false">{label}</a>'
+    end_chapter = end if end and (last or not verse) else chapter
+    last_verse = last or (end if verse and end else verse) or ''
+    return (
+        f'<a class="scripture-ref" data-book="{book}" data-fhl-book="{FHL_BOOKS[book]}" '
+        f'data-chapter="{chapter}" data-endchapter="{end_chapter}" '
+        f'data-firstverse="{verse or ""}" data-lastverse="{last_verse}" '
+        f'href="{BASE}{start}.RCUV" aria-expanded="false">{label}</a>'
+    )
 
 def link_text(value):
     out, pos = [], 0
@@ -89,7 +100,7 @@ def enrich_v6(root):
     <header><div><span>和合本修订版 2010 · 繁体上帝版</span><h2 id="scripture-title" tabindex="-1"></h2></div><button id="scripture-close" type="button" aria-label="关闭经文">×</button></header>
     <div class="scripture-choices" id="scripture-choices" hidden></div>
     <iframe id="scripture-frame" title="和合本修订版 2010 原文" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <footer><a id="scripture-source" target="_blank" rel="noopener">独立打开经文 ↗</a><a id="scripture-hkbs" target="_blank" rel="noopener">香港圣经公会 ↗</a><span>经文 © 2006、2010 香港圣经公会</span></footer></aside>'''
+    <footer><a id="scripture-source" target="_blank" rel="noopener">信望爱经节 ↗</a><a id="scripture-hkbs" target="_blank" rel="noopener">圣经公会整章 ↗</a><span>经文 © 2006、2010 香港圣经公会</span></footer></aside>'''
     for file in (root/'dist').glob('*.html'):
         html=file.read_text(encoding='utf-8').replace('v5.0','v6.0').replace('2026.11.14','2026.11.30')
         if file.name=='atlas.html':
