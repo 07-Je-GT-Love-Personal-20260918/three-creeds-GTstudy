@@ -1,18 +1,26 @@
-# 三大信经深读 · GTstudy V5
+# 三大信经深读 · GTstudy V6
 
-主题：**使徒信经 · 尼西亚信经 · 亚他那修信经**。版本标识：**three-creeds-20261114-v5-GTstudy**（2026-11-14 版本标识 · v5.0.0）。
+主题：**使徒信经 · 尼西亚信经 · 亚他那修信经**。版本标识：**three-creeds-20261130-v6-GTstudy**（2026-11-30 · v6.0.0）。
 
 ## 公开部署
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
 | GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 核对记录见 deployment.json |
-| Surge | https://three-creeds-20261114-v5-gtstudy.surge.sh/ | 核对记录见 deployment.json |
-| Vercel | https://three-creeds-20261114-v5-gtstudy.vercel.app/ | 核对记录见 deployment.json |
+| Surge | https://three-creeds-20261130-v6-gtstudy.surge.sh/ | 核对记录见 deployment.json |
+| Vercel | https://three-creeds-20261130-v6-gtstudy.vercel.app/ | 核对记录见 deployment.json |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
 这是原仓库的重命名，编号仍为 **1423064988**；提交历史、权限、恢复标签与仓库密钥保留。稳定仓库名包含主题与GTstudy，部署版本名另含日期与版本号。
+
+## V6 · 2026-11-30
+
+- 首页、历史地图、延伸阅读与原文库中的经文标记可点击。在页面内读《和合本修订版 2010》繁体上帝版，重复点击、关闭按钮或 Escape 可收起。跨章引用提供章选择。三份清读页保留。
+- 原文弹窗按需连接 [YouVersion 的香港圣经公会授权版](https://www.bible.com/versions/139)，并提供[香港圣经公会原书](https://rcuv.hkbs.org.hk/RCUV2/ROM/9/)直达入口。经文 © 2006、2010 香港圣经公会。网络限制可能影响外部经文的显示，弹窗内可独立打开对应经文。
+- 历史地图增加「地理与认信」模块，把罗马与阿奎莱亚、尼西亚与君士坦丁堡、迦克墩与拉丁西方接到洗礼、敬拜及中保三个研读主题。每组可定位、展开研读，并配三步记忆流程。
+- 滚动进度按可滚动高度变化时重新测量，减少滚动期间的布局读取。影片、在线底图与新增经文面板保留按需加载。
+- [V5 固定恢复版](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v5.0.0-20261114)及此前版本可随时检出。细化释义采用已列出的 CCI 及其余来源选读。
 
 ## V5：年代证据、地图择源与笔记复习
 
@@ -108,7 +116,7 @@ python -m http.server 4173 -d dist
 
 主要源文件：`edition_v4.py`、`build.py`、`edition_v2.py`、`edition_v3.py`、`library.py`、模板及 `content/`。V3界面资源为 `dist/theme-init.js`、`dist/study.js`、`dist/study.css`。
 
-推送 main 自动发布 GitHub Pages 和 Surge。Vercel V5 已通过已登录的 CLI 发布，并验收公开域名；下一次可用已链接账号在仓库目录运行 `vercel deploy --prod`。Vercel 自动发布任务已保留，由组织管理员在 GitHub Actions Secrets 更新对本项目有效的 `VERCEL_TOKEN`、设置 Actions Variable `VERCEL_AUTODEPLOY=true` 后启用。原凭据被 Vercel 拒绝，现有会话也未获创建项目凭据、连接该仓库的权限。凭据不入库。
+推送 main 自动发布 GitHub Pages 和 Surge。Vercel 通过已登录的 CLI 发布，并验收公开域名；下一次可用已链接账号在仓库目录运行 `vercel deploy --prod`。Vercel 自动发布任务已保留，由组织管理员在 GitHub Actions Secrets 更新对本项目有效的 `VERCEL_TOKEN`、设置 Actions Variable `VERCEL_AUTODEPLOY=true` 后启用。原凭据被 Vercel 拒绝，现有会话也未获创建项目凭据、连接该仓库的权限。凭据不入库。
 
 检查覆盖320/390/820/1440/1920px宽度、横向溢出、标题遮挡、图片、原典、四套配色、夜读、主题持久化、叠加标记、笔记编辑、导出导入、跨阅读页标记、字号、地图、动画及背诵。证据保存在 `qa/`；线上核验以 `deployment.json` 为准。
 

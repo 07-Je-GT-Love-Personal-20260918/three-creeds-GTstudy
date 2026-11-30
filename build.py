@@ -186,4 +186,6 @@ enhance_pages(ROOT)
 enhance_v4(ROOT,fw,atlas_data)
 from edition_v5 import enrich
 enrich(ROOT)
+from edition_v6 import enrich_v6
+enrich_v6(ROOT)
 print(f'Built {len(html):,} characters; 38 commentary units; {len(ids)} unique anchors.')

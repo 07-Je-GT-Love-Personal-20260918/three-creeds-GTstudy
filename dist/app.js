@@ -18,8 +18,28 @@ $('#to-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-re
 let currentId='top', scrollTimer;
 const anchors=$$('section.chapter[id],.clause[id]');
 let positionTimer,activeToc;const tocLinks=new Map($$('#toc a[href^="#"]').map(a=>[a.hash.slice(1),a]));const observer=new IntersectionObserver(entries=>{const en=entries.filter(e=>e.isIntersecting).at(-1);if(!en||en.target.id===currentId)return;currentId=en.target.id;activeToc?.classList.remove('current');activeToc=tocLinks.get(currentId);activeToc?.classList.add('current');clearTimeout(positionTimer);positionTimer=setTimeout(()=>saved.set('position',currentId),350)},{rootMargin:'-85px 0px -65% 0px',threshold:0});anchors.forEach(a=>observer.observe(a));
-function updateProgress(){const h=document.documentElement.scrollHeight-innerHeight;const n=h>0?Math.min(100,Math.round(scrollY/h*100)):100;$('#progress').style.width='100%';$('#progress').style.transform='scaleX('+(n/100)+')';if(updateProgress.last!==n){$('#read-progress').textContent='阅读进度 '+n+'%';updateProgress.last=n}}
-addEventListener('scroll',()=>{if(!scrollTimer)scrollTimer=requestAnimationFrame(()=>{scrollTimer=0;updateProgress()})},{passive:true});updateProgress();
+const progressBar = $('#progress');
+const progressLabel = $('#read-progress');
+let scrollExtent = 0;
+let previousProgress = -1;
+function updateProgress(){
+  const percent = scrollExtent > 0 ? Math.max(0,Math.min(100,Math.round(scrollY/scrollExtent*100))) : 100;
+  if(percent === previousProgress)return;
+  previousProgress = percent;
+  progressBar.style.transform = 'scaleX(' + percent / 100 + ')';
+  progressLabel.textContent = '阅读进度 ' + percent + '%';
+}
+function measureProgress(){
+  scrollExtent = document.documentElement.scrollHeight - innerHeight;
+  updateProgress();
+}
+progressBar.style.width = '100%';
+new ResizeObserver(measureProgress).observe(document.body);
+addEventListener('resize',measureProgress,{passive:true});
+addEventListener('scroll',()=>{
+  if(!scrollTimer)scrollTimer=requestAnimationFrame(()=>{scrollTimer=0;updateProgress()});
+},{passive:true});
+measureProgress();
 const last=saved.get('position');if(last&&document.getElementById(last)){const resume=$('#resume');resume.hidden=false;resume.href='#'+last;resume.textContent='继续上次阅读 →';}
 $('#search').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();const out=$('#search-results');out.replaceChildren();if(!q){$('#toc-links').hidden=false;return}$('#toc-links').hidden=true;let found=anchors.filter(a=>a.textContent.toLowerCase().includes(q));found=found.filter(a=>!found.some(b=>b!==a&&a.contains(b)));found.slice(0,35).forEach(a=>{const link=document.createElement('a');link.href='#'+a.id;link.textContent=(a.querySelector('h2,h3')?.textContent||a.id);link.onclick=closeMobile;out.append(link)});if(!found.length)out.textContent='没有找到，请试试“三一”“复活”或“圣约”。';else{const count=document.createElement('p');count.className='small';count.textContent=`找到 ${found.length} 个段落${found.length>35?'，显示前35项':''}`;out.prepend(count)}});
 // Local map: geography is approximate; no third-party map service is loaded.
@@ -28,7 +48,7 @@ data.places.forEach((p,i)=>{const b=document.createElement('button');b.dataset.p
 $$('.map [data-place]').forEach(m=>{m.addEventListener('click',()=>selectPlace(Number(m.dataset.place)));m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();selectPlace(Number(m.dataset.place))}})});selectPlace(0);
 const scenes=[['创造与托付','神的形象不是自我神化，而是受造者在神面前承担治理、敬拜与爱邻舍的使命。','创1–2'],['背约与应许','罪使人进入死亡，但神主动应许女人的后裔。救恩故事从神的怜悯开始，而不是人的自救计划。','创3'],['以色列与预表','应许经亚伯拉罕、出埃及、西奈与大卫之约推进。祭物、圣所与王权，把盼望引向仍未来到的成全。','创12；出19；撒下7'],['基督与成就','永恒的子成为真人，顺服、受死并复活；不是神性转变为人性，而是子真实取了人性。','约1；腓2；林前15'],['圣灵与教会','圣灵藉福音使人信靠基督，把来自万国的人聚集为教会。圣道与圣礼服事同一个福音。','徒2；弗2；林前12'],['复活与同住','最后审判使邪恶不能永远得胜。基督拯救的是完整的人，终点是身体复活与神同住的新创造。','林前15；启21–22']];
 let scene=0,playing=false,storyTimer;
-function showScene(){const el=$('#story-display');el.replaceChildren();const n=document.createElement('div');n.className='big-num';n.textContent=String(scene+1).padStart(2,'0');const content=document.createElement('div');const title=document.createElement('h3');title.textContent=scenes[scene][0];const p=document.createElement('p');p.textContent=scenes[scene][1];const ref=document.createElement('small');ref.style.color='#d3e1b9';ref.textContent=scenes[scene][2];content.append(title,p,ref);el.append(n,content);}
+function showScene(){const el=$('#story-display');el.replaceChildren();const n=document.createElement('div');n.className='big-num';n.textContent=String(scene+1).padStart(2,'0');const content=document.createElement('div');const title=document.createElement('h3');title.textContent=scenes[scene][0];const p=document.createElement('p');p.textContent=scenes[scene][1];const ref=document.createElement('small');ref.style.color='#d3e1b9';const refs=JSON.parse(document.getElementById('scripture-story')?.textContent||'[]');if(refs[scene])ref.innerHTML=refs[scene];else ref.textContent=scenes[scene][2];content.append(title,p,ref);el.append(n,content);}
 function stopStory(){playing=false;clearInterval(storyTimer);$('#story-play').textContent='▶ 播放故事线';$('#story-play').setAttribute('aria-pressed','false')}
 $('#story-play').onclick=()=>{if(playing)return stopStory();playing=true;$('#story-play').textContent='Ⅱ 暂停故事线';$('#story-play').setAttribute('aria-pressed','true');storyTimer=setInterval(()=>{scene=(scene+1)%scenes.length;showScene()},7000)};
 $('#story-prev').onclick=()=>{stopStory();scene=(scene+5)%6;showScene()};$('#story-next').onclick=()=>{stopStory();scene=(scene+1)%6;showScene()};showScene();
