@@ -1,0 +1,75 @@
+{
+  "base": "http://127.0.0.1:4186/",
+  "results": [
+    {
+      "width": 320,
+      "pages": 7,
+      "depth": true,
+      "mapViews": 5,
+      "dock": true,
+      "note": true,
+      "provenance": 232,
+      "expansionRepeats": 3
+    },
+    {
+      "width": 375,
+      "pages": 7,
+      "depth": true,
+      "mapViews": 5,
+      "dock": true,
+      "note": true,
+      "provenance": 232,
+      "expansionRepeats": 3
+    },
+    {
+      "width": 430,
+      "pages": 7,
+      "depth": true,
+      "mapViews": 5,
+      "dock": true,
+      "note": true,
+      "provenance": 232,
+      "expansionRepeats": 3
+    },
+    {
+      "width": 768,
+      "pages": 7,
+      "depth": true,
+      "mapViews": 5,
+      "dock": true,
+      "note": true,
+      "provenance": 232,
+      "expansionRepeats": 3
+    },
+    {
+      "width": 1024,
+      "pages": 7,
+      "depth": true,
+      "mapViews": 5,
+      "dock": true,
+      "note": true,
+      "provenance": 232,
+      "expansionRepeats": 3
+    },
+    {
+      "width": 1440,
+      "pages": 7,
+      "depth": true,
+      "mapViews": 5,
+      "dock": true,
+      "note": true,
+      "provenance": 232,
+      "expansionRepeats": 3
+    },
+    {
+      "width": 1920,
+      "pages": 7,
+      "depth": true,
+      "mapViews": 5,
+      "dock": true,
+      "note": true,
+      "provenance": 232,
+      "expansionRepeats": 3
+    }
+  ]
+}

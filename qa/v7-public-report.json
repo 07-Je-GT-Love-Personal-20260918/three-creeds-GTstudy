@@ -1,0 +1,293 @@
+[
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/atlas.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "99755e9a29d894914b66a7bfa4599e8a1e02a42b2fb6da02a58be3848a586dbb"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/background.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "bf52b485d8a3ef724a2487bbf28f837a0c0565638d84acf23772be89e3de9407"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/index.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "590edb8592fdd574706a0c7d46adbe188cde7ba19368f0a4593310399fbd61ad"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/library.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "564b1c08daa5000b292388174daf86f4281a62e9940ced0f0ae50df14b22169e",
+    "matchedCciUnits": 232
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/reader-apostles.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "41e7793a0e479938ca75c2e9dde64fc631749753d5efe1ccdb7305a20960a1dc"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/reader-athanasian.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "45d3b7c1a39caa2fa390ad4e5b650d09ea1171179a7d060b23eeb7487fc7f1f2"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/reader-nicene.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "304a388de03f48ea12f9a83bdbdef62e9ac5d4f10a1ad84805901cf1dba28bcb"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/gt7.js",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "98c8bbcc553727532450c70ba180581024cf22d8fa2b176c9b1aa1e3f2dd38b1"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/gt7.css",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "3db7d981dce66c55a19d6ad8ee726a45246c307c23eaf3141ba0cc2aafab3003"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/v6.js",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "11d022949695137394c1f54066fde303c0187f31e82fd64ec6d2be73ba48e2ac"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/study.js",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "648d6dd078d3ddd9c195236891b67c40874776d0bea78898ee65bdecf6b11381"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/assets/creed-story-apostles.svg",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "3c30fdc5f7ab49b903458dbfef4804db8a8d1ebaeac712e461a0272e4ece4d29"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/assets/creed-story-nicene.svg",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "a62d1301dc216cd6cd90c88353f7d522afa5876259d30213f5edc44fa8a771b6"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/assets/creed-story-athanasian.svg",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "b4521bd7b55cc5aa68b703e3887affc91767265d69145b666da83a6cc5be839f"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/media/creeds-24s.mp4",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "1bb3e0b9a7b7e4846ff8e830b3b1cbb56fad4f7035a491b076315502a5972e79"
+  },
+  {
+    "url": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/media/creeds-poster.webp",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "8d7cc1ecefacc6ac52801bc5770bb3af34b3322e8255a30206f4e42f200dfc46"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/atlas.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "99755e9a29d894914b66a7bfa4599e8a1e02a42b2fb6da02a58be3848a586dbb"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/background.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "bf52b485d8a3ef724a2487bbf28f837a0c0565638d84acf23772be89e3de9407"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/index.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "590edb8592fdd574706a0c7d46adbe188cde7ba19368f0a4593310399fbd61ad"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/library.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "564b1c08daa5000b292388174daf86f4281a62e9940ced0f0ae50df14b22169e",
+    "matchedCciUnits": 232
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/reader-apostles.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "41e7793a0e479938ca75c2e9dde64fc631749753d5efe1ccdb7305a20960a1dc"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/reader-athanasian.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "45d3b7c1a39caa2fa390ad4e5b650d09ea1171179a7d060b23eeb7487fc7f1f2"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/reader-nicene.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "304a388de03f48ea12f9a83bdbdef62e9ac5d4f10a1ad84805901cf1dba28bcb"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/gt7.js",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "98c8bbcc553727532450c70ba180581024cf22d8fa2b176c9b1aa1e3f2dd38b1"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/gt7.css",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "3db7d981dce66c55a19d6ad8ee726a45246c307c23eaf3141ba0cc2aafab3003"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/v6.js",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "11d022949695137394c1f54066fde303c0187f31e82fd64ec6d2be73ba48e2ac"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/study.js",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "648d6dd078d3ddd9c195236891b67c40874776d0bea78898ee65bdecf6b11381"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/assets/creed-story-apostles.svg",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "3c30fdc5f7ab49b903458dbfef4804db8a8d1ebaeac712e461a0272e4ece4d29"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/assets/creed-story-nicene.svg",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "a62d1301dc216cd6cd90c88353f7d522afa5876259d30213f5edc44fa8a771b6"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/assets/creed-story-athanasian.svg",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "b4521bd7b55cc5aa68b703e3887affc91767265d69145b666da83a6cc5be839f"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/media/creeds-24s.mp4",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "1bb3e0b9a7b7e4846ff8e830b3b1cbb56fad4f7035a491b076315502a5972e79"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.surge.sh/media/creeds-poster.webp",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "8d7cc1ecefacc6ac52801bc5770bb3af34b3322e8255a30206f4e42f200dfc46"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/atlas.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "99755e9a29d894914b66a7bfa4599e8a1e02a42b2fb6da02a58be3848a586dbb"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/background.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "bf52b485d8a3ef724a2487bbf28f837a0c0565638d84acf23772be89e3de9407"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/index.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "590edb8592fdd574706a0c7d46adbe188cde7ba19368f0a4593310399fbd61ad"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/library.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "564b1c08daa5000b292388174daf86f4281a62e9940ced0f0ae50df14b22169e",
+    "matchedCciUnits": 232
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/reader-apostles.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "41e7793a0e479938ca75c2e9dde64fc631749753d5efe1ccdb7305a20960a1dc"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/reader-athanasian.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "45d3b7c1a39caa2fa390ad4e5b650d09ea1171179a7d060b23eeb7487fc7f1f2"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/reader-nicene.html",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "304a388de03f48ea12f9a83bdbdef62e9ac5d4f10a1ad84805901cf1dba28bcb"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/gt7.js",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "98c8bbcc553727532450c70ba180581024cf22d8fa2b176c9b1aa1e3f2dd38b1"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/gt7.css",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "3db7d981dce66c55a19d6ad8ee726a45246c307c23eaf3141ba0cc2aafab3003"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/v6.js",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "11d022949695137394c1f54066fde303c0187f31e82fd64ec6d2be73ba48e2ac"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/study.js",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "648d6dd078d3ddd9c195236891b67c40874776d0bea78898ee65bdecf6b11381"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/assets/creed-story-apostles.svg",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "3c30fdc5f7ab49b903458dbfef4804db8a8d1ebaeac712e461a0272e4ece4d29"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/assets/creed-story-nicene.svg",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "a62d1301dc216cd6cd90c88353f7d522afa5876259d30213f5edc44fa8a771b6"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/assets/creed-story-athanasian.svg",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "b4521bd7b55cc5aa68b703e3887affc91767265d69145b666da83a6cc5be839f"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/media/creeds-24s.mp4",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "1bb3e0b9a7b7e4846ff8e830b3b1cbb56fad4f7035a491b076315502a5972e79"
+  },
+  {
+    "url": "https://three-creeds-20261201-v7-gtstudy.vercel.app/media/creeds-poster.webp",
+    "status": 200,
+    "matchesBuild": true,
+    "sha256": "8d7cc1ecefacc6ac52801bc5770bb3af34b3322e8255a30206f4e42f200dfc46"
+  }
+]

@@ -7,8 +7,8 @@
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
 | GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-01 已核对 |
-| Surge | https://three-creeds-20261201-v7-gtstudy.surge.sh/ | 核验记录见 deployment.json |
-| Vercel | https://three-creeds-20261201-v7-gtstudy.vercel.app/ | 核验记录见 deployment.json |
+| Surge | https://three-creeds-20261201-v7-gtstudy.surge.sh/ | 2026-12-01 已核对 |
+| Vercel | https://three-creeds-20261201-v7-gtstudy.vercel.app/ | 2026-12-01 已核对 |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
@@ -20,6 +20,12 @@
 - 图册补充洗礼、圣子的神性与中保的两性三个读图案例，可串读地区、早期文献、圣经与联合信条。经文仍用《和合本修订版 2010》弹窗。
 - 选中文句后可一键使用核心、分辨、待复习三套组合标记。收起右下角半透明单列导航即可通栏阅读。出处及版本说明集中在各阅读页的底部。
 - 以 GTstudy v6 为底稿。[V6 固定版](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v6.0.0-20261130)保存更新前的代码和验收记录，可从该标签建立恢复分支。
+
+### V7 验收 · 2026-12-01
+
+- Edge 以 320、375、430、768、1024、1440、1920 像素七种视口检查七页。重复测试目录、五种记忆视图、纵列导航、历史图解和标记保存。模拟在线图块全部失效时，本地地理示意仍可读。图册的 24 秒短片已实测可播放。[布局与交互](qa/v7-browser-report.json)
+- 三个正式入口各核对 16 项文件与六份原典的 232 个文本单元。未登录浏览器分别在 390 和 1440 像素复测三个入口，实际打开【罗9:11】并测试【约壹1:5—2:2】的跨章切换。[线上文件与原文](qa/v7-public-report.json) · [经文测试](qa/v7-verse-report.json)
+- 已验收的网站内容提交为 `ccc35d3`。Vercel v7 域名已登记为正式生产入口。[平台发布记录](deployment.json) · [V7 固定源码](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v7.0.0-20261201)
 
 ## V6 · 2026-11-30
 
@@ -112,6 +118,7 @@
 | V4 · 2026-10-24 | 历史地图与文化独立页、底图切换、浮动导航 |
 | V5 · 2026-11-14 | 地图自动回退、历史研读链、短片及标记预设 |
 | V6 · 2026-11-30 | 地理与认信模块、《和合本修订版 2010》经文弹窗及滚动优化，2026-12-01 完成三站验收 |
+| V7 · 2026-12-01 | 分级目录、可切换的图标记忆图、三个历史读图案例、快捷标记、单列导航及页末版本说明 |
 
 [V2固定发布版及完整源码ZIP](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v2.0.0-20261017-preserved-20261021)。恢复说明见 `releases/v2-preserved-20261021.md`。建议从标签建立新分支，不覆盖未保存修改：
 

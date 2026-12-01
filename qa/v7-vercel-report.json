@@ -1,0 +1,25 @@
+{
+  "base": "https://three-creeds-20261201-v7-gtstudy.vercel.app/",
+  "results": [
+    {
+      "width": 390,
+      "pages": 7,
+      "depth": true,
+      "mapViews": 5,
+      "dock": true,
+      "note": true,
+      "provenance": 232,
+      "expansionRepeats": 3
+    },
+    {
+      "width": 1440,
+      "pages": 7,
+      "depth": true,
+      "mapViews": 5,
+      "dock": true,
+      "note": true,
+      "provenance": 232,
+      "expansionRepeats": 3
+    }
+  ]
+}
