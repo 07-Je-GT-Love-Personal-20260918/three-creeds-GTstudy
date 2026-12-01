@@ -33,8 +33,8 @@ for p,page in pages.items():
         if u.fragment and path in pages:
             assert unquote(u.fragment) in pages[path].ids,(p.name,ref)
 assert {'evidence','visual-lesson','nasa-date','map-retry'}<=pages[out/'atlas.html'].ids
-assert 'v6.0' in (out/'index.html').read_text(encoding='utf-8')
+assert 'v7.0' in (out/'index.html').read_text(encoding='utf-8')
 assert len(json.loads((root/'content/history-v5.json').read_text(encoding='utf-8'))['timeline'])==9
 assert (out/'media/creeds-24s.mp4').stat().st_size>10000
-print('Verified seven generated pages, local assets, fragment links and V6 media.')
+print('Verified seven generated pages, local assets, fragment links and V7 media.')
 

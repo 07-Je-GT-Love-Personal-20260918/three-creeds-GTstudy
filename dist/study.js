@@ -43,6 +43,15 @@
   function addMark(styles,note=''){if(!pending)return say('请先在同一段中选择要标记的文字');if(notes.length>=1000&&!editingId)return say('标记数量较多，请先导出备份并整理');const id=crypto.randomUUID?.()||('n'+Date.now()+'-'+Math.random().toString(36).slice(2));if(editingId){notes=notes.map(n=>n.id===editingId?{...n,styles,note,updated:new Date().toISOString()}:n);editingId=null}else notes.push({...pending,id,styles,note,created:new Date().toISOString()});visible=true;write('gtstudy-v3-marks-visible',true);document.body.classList.remove('notes-hidden');persist();renderBlock(pending.scope);$('#selection-tools').hidden=true;window.getSelection()?.removeAllRanges();say('已保存到本机 · '+(note?'含个人笔记':'原文文字未改动'))}
   let quickColor=read('gtstudy-v4-quick-color','gold');if(!colors.includes(quickColor))quickColor='gold';function colorUI(){all('[data-quick-color]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.quickColor===quickColor))}all('[data-quick-color]').forEach(b=>b.onclick=()=>{quickColor=b.dataset.quickColor;write('gtstudy-v4-quick-color',quickColor);colorUI()});colorUI();
   all('[data-quick-mark]').forEach(b=>b.onclick=()=>{const mode=b.dataset.quickMark;addMark({bold:mode==='bold',ink:mode==='ink',fill:mode==='fill',underline:mode==='solid'?'solid':mode==='dashed'?'dashed':'none',color:quickColor})});
+  const quickPresets = {
+    core: {bold:true, fill:true, color:'gold', lineColor:'red', underline:'solid'},
+    distinction: {ink:true, color:'purple', lineColor:'blue', underline:'dashed'},
+    review: {block:true, fill:true, color:'green', lineColor:'green', underline:'dashed'}
+  };
+  all('[data-gt-preset]').forEach(button=>button.onclick=()=>{
+    const preset=button.dataset.gtPreset;
+    addMark({...quickPresets[preset],preset});
+  });
   $('#mark-custom').onclick=()=>{if(!pending)return;editingId=null;$('#mark-form').reset();delete $('#mark-form').dataset.preset;$('#mark-form').elements.color.value=quickColor;$('#mark-quote').textContent=pending.quote;$('#mark-note').value='';$('#selection-tools').hidden=true;$('#mark-editor').showModal()};
   all('[data-close-dialog]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
   $('#mark-form').onsubmit=e=>{e.preventDefault();const form=e.currentTarget;const styles={bold:form.elements.bold.checked,ink:form.elements.ink.checked,fill:form.elements.fill.checked,block:form.elements.block.checked,underline:form.elements.underline.value,color:form.elements.color.value,lineColor:form.elements.lineColor.value,preset:form.dataset.preset||''};if(!styles.bold&&!styles.ink&&!styles.fill&&!styles.block&&styles.underline==='none')styles.fill=true;addMark(styles,$('#mark-note').value);$('#mark-editor').close()};

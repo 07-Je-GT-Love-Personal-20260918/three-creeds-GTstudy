@@ -188,4 +188,6 @@ from edition_v5 import enrich
 enrich(ROOT)
 from edition_v6 import enrich_v6
 enrich_v6(ROOT)
+from edition_v7 import enrich_v7
+enrich_v7(ROOT)
 print(f'Built {len(html):,} characters; 38 commentary units; {len(ids)} unique anchors.')

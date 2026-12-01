@@ -1,18 +1,25 @@
-# 三大信经深读 · GTstudy V6
+# 三大信经深读 · GTstudy V7
 
-主题：**使徒信经 · 尼西亚信经 · 亚他那修信经**。版本标识：**three-creeds-20261130-v6-GTstudy**（2026-11-30 · v6.0.0）。
+**three-creeds-20261201-v7-GTstudy** · 2026-12-01 · v7.0.0
 
 ## 公开部署
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
 | GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-01 已核对 |
-| Surge | https://three-creeds-20261130-v6-gtstudy.surge.sh/ | 2026-12-01 已核对 |
-| Vercel | https://three-creeds-20261130-v6-gtstudy.vercel.app/ | 2026-12-01 已核对 |
+| Surge | https://three-creeds-20261201-v7-gtstudy.surge.sh/ | 核验记录见 deployment.json |
+| Vercel | https://three-creeds-20261201-v7-gtstudy.vercel.app/ | 核验记录见 deployment.json |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
 这是原仓库的重命名，编号仍为 **1423064988**；提交历史、权限、恢复标签与仓库密钥保留。稳定仓库名包含主题与GTstudy，部署版本名另含日期与版本号。
+
+## V7 · 2026-12-01
+
+- 首页与原典库加入可隐藏的分级目录。总览与三篇深读、历史图册、神学背景和六份原典导航分别加入五种图标记忆视图。点击图标可跳到对应章节。
+- 图册补充洗礼、圣子的神性与中保的两性三个读图案例，可串读地区、早期文献、圣经与联合信条。经文仍用《和合本修订版 2010》弹窗。
+- 选中文句后可一键使用核心、分辨、待复习三套组合标记。收起右下角半透明单列导航即可通栏阅读。出处及版本说明集中在各阅读页的底部。
+- 以 GTstudy v6 为底稿。[V6 固定版](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v6.0.0-20261130)保存更新前的代码和验收记录，可从该标签建立恢复分支。
 
 ## V6 · 2026-11-30
 
