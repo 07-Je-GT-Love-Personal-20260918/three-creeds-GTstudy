@@ -1,0 +1,107 @@
+{
+  "method": "Five cold Edge contexts per version, 390×844 viewport, 4× CPU throttle, local HTTP",
+  "summary": {
+    "v7": {
+      "html": 396903,
+      "elements": 4106,
+      "resources": 15,
+      "bytes": 565591,
+      "fcp": 468,
+      "longTasks": 3
+    },
+    "v8": {
+      "html": 18446,
+      "elements": 245,
+      "resources": 5,
+      "bytes": 49192,
+      "fcp": 248,
+      "longTasks": 0
+    }
+  },
+  "runs": {
+    "v7": [
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 436,
+        "longTasks": 3
+      },
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 468,
+        "longTasks": 3
+      },
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 616,
+        "longTasks": 3
+      },
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 372,
+        "longTasks": 3
+      },
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 612,
+        "longTasks": 3
+      }
+    ],
+    "v8": [
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 748,
+        "longTasks": 0
+      },
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 244,
+        "longTasks": 0
+      },
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 248,
+        "longTasks": 0
+      },
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 248,
+        "longTasks": 0
+      },
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 236,
+        "longTasks": 0
+      }
+    ]
+  }
+}

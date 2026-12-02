@@ -6,9 +6,9 @@
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
-| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-01 已核对 |
-| Surge | https://three-creeds-20261202-v8-gtstudy.surge.sh/ | 核对记录见 deployment.json |
-| Vercel | https://three-creeds-20261202-v8-gtstudy.vercel.app/ | 核对记录见 deployment.json |
+| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-02 已核对 |
+| Surge | https://three-creeds-20261202-v8-gtstudy.surge.sh/ | 2026-12-02 已核对 |
+| Vercel | https://three-creeds-20261202-v8-gtstudy.vercel.app/ | 2026-12-02 已核对 |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
@@ -21,6 +21,13 @@
 - 重做墨蓝纸页、雾海、紫灰、暖砂四套配色，配夜读、字号设置和统一线形图标。目录可收起，阅读设置在对话框中操作。
 - 首页只载入首页需要的样式与交互。地图、朗读和笔记工具在相关页面可用。动效使用原生滚动、用户触发及系统减少动态偏好。
 - [V7 固定恢复版](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v7.0.0-20261201)保留改版前的源码。恢复时可从该标签建立分支。
+
+### V8 验收 · 2026-12-02
+
+- Edge 用 320 至 1920 像素的八种视口检查全部 13 页，并重复操作目录、逐条解读、记忆图、标记和弹窗。三个公开入口另用 390 和 1440 像素视口复测。手机视口实测 24 秒短片可播放，外部底图请求全部失败时，本地地图和重试按钮仍可用。[布局与交互](qa/v8-layout-report.json) · [Pages](qa/v8-pages-report.json) · [Surge](qa/v8-surge-report.json) · [Vercel](qa/v8-vercel-report.json)
+- 三站各核对 27 项公开资源与本地构建一致。CCI 的 155 个来源页与六份指定中文文本共 232 个单元重新比对，忽略排版空白后零差异。三站均实测《和合本修订版 2010》的【罗9:11】与【约壹1:5—2:2】跨章读取。[线上文件](qa/v8-public-report.json) · [CCI 文本](qa/v8-source-recheck.json) · [经文弹窗](qa/v8-scripture-report.json)
+- 对照 V7，首页冷载入传输量从约 566 kB 降到 49 kB。390 像素视口各测五次，在模拟 1.6 Mbps 下载、80 ms 延迟及四倍 CPU 降速下，首次内容绘制中位数从 2.28 秒降到 0.54 秒。[限速对照](qa/v8-network-report.json) · [本机对照](qa/v8-performance-report.json)
+- 网站构建对应提交 `aee6f90`。GitHub Pages 和 Surge 由仓库自动发布，Vercel 此版经已登录的命令行发布。[部署记录](deployment.json) · [V8 固定源码与验收记录](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v8.0.0-20261202)
 
 ## V7 · 2026-12-01
 
@@ -106,7 +113,13 @@
 | 页面 | 用途 |
 | --- | --- |
 | atlas.html | 历史、地图、文化与五步故事 |
-| index.html | 三经主线、38组深读、历史、地图、对比、背诵与笔记 |
+| index.html | 圣经整体叙事、三份信经阅读路径与入口 |
+| apostles-study.html | 使徒信经的历史、圣约与逐条解读 |
+| nicene-study.html | 尼西亚信经的历史、圣约与逐条解读 |
+| athanasian-study.html | 亚他那修信经的历史、圣约与逐条解读 |
+| compare.html | 三份信经的异同、历史争点与释义对照 |
+| memorize.html | 三份全文背诵、遮词与问答 |
+| sources.html | 信经、史料、解读与译文版本出处 |
 | reader-apostles.html | 使徒信经清洁阅读版 |
 | reader-nicene.html | 尼西亚信经清洁阅读版 |
 | reader-athanasian.html | 亚他那修信经清洁阅读版 |
@@ -146,9 +159,9 @@ python build.py
 python -m http.server 4173 -d dist
 ```
 
-主要源文件：`edition_v4.py`、`build.py`、`edition_v2.py`、`edition_v3.py`、`library.py`、模板及 `content/`。V3界面资源为 `dist/theme-init.js`、`dist/study.js`、`dist/study.css`。
+V8 阅读结构和页面由 `edition_v8.py` 生成，入口为 `build.py`。旧版内容和图册沿用各版本的模板，六份指定中文文本保存在 `content/fulltexts.json`。阅读样式和交互资源在 `dist/`。
 
-推送 main 自动发布 GitHub Pages 和 Surge。Vercel 通过已登录的 CLI 发布，并验收公开域名；下一次可用已链接账号在仓库目录运行 `vercel deploy --prod`。Vercel 自动发布任务已保留，由组织管理员在 GitHub Actions Secrets 更新对本项目有效的 `VERCEL_TOKEN`、设置 Actions Variable `VERCEL_AUTODEPLOY=true` 后启用。原凭据被 Vercel 拒绝，现有会话也未获创建项目凭据、连接该仓库的权限。凭据不入库。
+推送 `main` 自动发布 GitHub Pages 和 Surge。Vercel 可在链接原项目的目录中，按 [镜像发布任务](.github/workflows/mirrors.yml) 将检验过的 `dist` 打包后执行 `vercel deploy --prebuilt --prod`。要启用 Vercel 自动发布，需在 GitHub Actions Secrets 中配置有效的 `VERCEL_TOKEN`，并将 Actions Variable `VERCEL_AUTODEPLOY` 设为 `true`。
 
 检查覆盖320/390/820/1440/1920px宽度、横向溢出、标题遮挡、图片、原典、四套配色、夜读、主题持久化、叠加标记、笔记编辑、导出导入、跨阅读页标记、字号、地图、动画及背诵。证据保存在 `qa/`；线上核验以 `deployment.json` 为准。
 

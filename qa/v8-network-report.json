@@ -1,0 +1,107 @@
+{
+  "method": "Five cold Edge contexts per version, 390×844 viewport, 4× CPU throttle, local HTTP, simulated 1.6 Mbps download and 80 ms latency",
+  "summary": {
+    "v7": {
+      "html": 396903,
+      "elements": 4106,
+      "resources": 15,
+      "bytes": 565591,
+      "fcp": 2280,
+      "longTasks": 2
+    },
+    "v8": {
+      "html": 18446,
+      "elements": 245,
+      "resources": 5,
+      "bytes": 49192,
+      "fcp": 536,
+      "longTasks": 1
+    }
+  },
+  "runs": {
+    "v7": [
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 2424,
+        "longTasks": 3
+      },
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 2248,
+        "longTasks": 3
+      },
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 2280,
+        "longTasks": 2
+      },
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 2136,
+        "longTasks": 2
+      },
+      {
+        "html": 396903,
+        "elements": 4106,
+        "resources": 15,
+        "bytes": 565591,
+        "fcp": 2288,
+        "longTasks": 2
+      }
+    ],
+    "v8": [
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 832,
+        "longTasks": 1
+      },
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 536,
+        "longTasks": 1
+      },
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 500,
+        "longTasks": 1
+      },
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 528,
+        "longTasks": 1
+      },
+      {
+        "html": 18446,
+        "elements": 245,
+        "resources": 5,
+        "bytes": 49192,
+        "fcp": 624,
+        "longTasks": 1
+      }
+    ]
+  }
+}
