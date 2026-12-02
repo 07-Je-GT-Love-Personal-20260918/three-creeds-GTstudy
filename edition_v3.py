@@ -3,7 +3,7 @@ from html import escape as E
 from pathlib import Path
 import json,re
 
-PALETTES=[('forest','林间纸页','绿意 · 温润'),('ocean','海盐晴蓝','清透 · 宁静'),('violet','葡萄暮紫','柔和 · 专注'),('amber','琥珀书灯','暖金 · 沉静')]
+PALETTES=[('forest','墨蓝纸页','蓝白 · 清晰'),('ocean','雾海','青蓝 · 清透'),('violet','紫灰','灰紫 · 柔和'),('amber','暖砂','纸白 · 暖棕')]
 
 def core_data(root):
     p=Path(root)/'content/core-notes.json'

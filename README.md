@@ -1,18 +1,26 @@
-# 三大信经深读 · GTstudy V7
+# 三大信经深读 · GTstudy V8
 
-**three-creeds-20261201-v7-GTstudy** · 2026-12-01 · v7.0.0
+**three-creeds-20261202-v8-GTstudy** · 2026-12-02 · v8.0.0
 
 ## 公开部署
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
 | GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-01 已核对 |
-| Surge | https://three-creeds-20261201-v7-gtstudy.surge.sh/ | 2026-12-01 已核对 |
-| Vercel | https://three-creeds-20261201-v7-gtstudy.vercel.app/ | 2026-12-01 已核对 |
+| Surge | https://three-creeds-20261202-v8-gtstudy.surge.sh/ | 核对记录见 deployment.json |
+| Vercel | https://three-creeds-20261202-v8-gtstudy.vercel.app/ | 核对记录见 deployment.json |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
 这是原仓库的重命名，编号仍为 **1423064988**；提交历史、权限、恢复标签与仓库密钥保留。稳定仓库名包含主题与GTstudy，部署版本名另含日期与版本号。
+
+## V8 · 2026-12-02
+
+- 学习首页集中呈现全书脉络和三篇入口。每篇按核心问题、历史与圣约、分组释义、互动图解和原文排列。比较、图册和背诵各有独立页面。
+- 逐条解读可单条或整篇展开。旧首页锚点仍能转到对应篇目，原有笔记可定位。出处集中在页末及来源页。
+- 重做墨蓝纸页、雾海、紫灰、暖砂四套配色，配夜读、字号设置和统一线形图标。目录可收起，阅读设置在对话框中操作。
+- 首页只载入首页需要的样式与交互。地图、朗读和笔记工具在相关页面可用。动效使用原生滚动、用户触发及系统减少动态偏好。
+- [V7 固定恢复版](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v7.0.0-20261201)保留改版前的源码。恢复时可从该标签建立分支。
 
 ## V7 · 2026-12-01
 
@@ -119,6 +127,7 @@
 | V5 · 2026-11-14 | 地图自动回退、历史研读链、短片及标记预设 |
 | V6 · 2026-11-30 | 地理与认信模块、《和合本修订版 2010》经文弹窗及滚动优化，2026-12-01 完成三站验收 |
 | V7 · 2026-12-01 | 分级目录、可切换的图标记忆图、三个历史读图案例、快捷标记、单列导航及页末版本说明 |
+| V8 · 2026-12-02 | 十三页阅读架构、四套新主题、独立逐条解读及首页轻量化 |
 
 [V2固定发布版及完整源码ZIP](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v2.0.0-20261017-preserved-20261021)。恢复说明见 `releases/v2-preserved-20261021.md`。建议从标签建立新分支，不覆盖未保存修改：
 
