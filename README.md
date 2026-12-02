@@ -1,18 +1,25 @@
-# 三大信经深读 · GTstudy V8
+# 三大信经深读 · GTstudy V9
 
-**three-creeds-20261202-v8-GTstudy** · 2026-12-02 · v8.0.0
+**three-creeds-20261202-v9-GTstudy** · 2026-12-02 · v9.0.0
 
 ## 公开部署
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
-| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-02 已核对 |
-| Surge | https://three-creeds-20261202-v8-gtstudy.surge.sh/ | 2026-12-02 已核对 |
-| Vercel | https://three-creeds-20261202-v8-gtstudy.vercel.app/ | 2026-12-02 已核对 |
+| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 见部署记录 |
+| Surge | https://three-creeds-20261202-v9-gtstudy.surge.sh/ | 见部署记录 |
+| Vercel | https://three-creeds-20261202-v9-gtstudy.vercel.app/ | 见部署记录 |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
 这是原仓库的重命名，编号仍为 **1423064988**；提交历史、权限、恢复标签与仓库密钥保留。稳定仓库名包含主题与GTstudy，部署版本名另含日期与版本号。
+
+## V9 · 2026-12-02
+
+- 新增「经文与信经」。创造与护理、独生子、一位中保、圣灵与教会、洗礼、复活审判六条主线，每条依次读圣经脉络、历史现场、三经文本、圣约与实践。可以查看引文对应的原条目、历史地点和联合信条，再闭卷回想。
+- 首页把六条主线布置成可跳转的图标地图。深读页和主题页的目录可切换一级、章节与全部，随阅读高亮当前位置。保留四套配色、夜读、背诵、个人标记、历史图册和三份清读原文。
+- 两个全书导览的结构与交互研究见 [参考站研读记录](qa/v9-reference-review.md)。指定中文引文从 CCI 原典逐字抽取并在构建时验证。
+- [V8 固定恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v8.0.0-20261202)保留上一版源码与验收。V9 部署状态见 [deployment.json](deployment.json)。
 
 ## V8 · 2026-12-02
 
@@ -114,6 +121,7 @@
 | --- | --- |
 | atlas.html | 历史、地图、文化与五步故事 |
 | index.html | 圣经整体叙事、三份信经阅读路径与入口 |
+| connections.html | 六条经文主线、三经并读、圣约应用与闭卷回想 |
 | apostles-study.html | 使徒信经的历史、圣约与逐条解读 |
 | nicene-study.html | 尼西亚信经的历史、圣约与逐条解读 |
 | athanasian-study.html | 亚他那修信经的历史、圣约与逐条解读 |
@@ -141,6 +149,7 @@
 | V6 · 2026-11-30 | 地理与认信模块、《和合本修订版 2010》经文弹窗及滚动优化，2026-12-01 完成三站验收 |
 | V7 · 2026-12-01 | 分级目录、可切换的图标记忆图、三个历史读图案例、快捷标记、单列导航及页末版本说明 |
 | V8 · 2026-12-02 | 十三页阅读架构、四套新主题、独立逐条解读及首页轻量化 |
+| V9 · 2026-12-02 | 六条经文主线、十八段信经原文短引、三级目录与主题图标地图 |
 
 [V2固定发布版及完整源码ZIP](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v2.0.0-20261017-preserved-20261021)。恢复说明见 `releases/v2-preserved-20261021.md`。建议从标签建立新分支，不覆盖未保存修改：
 
@@ -159,7 +168,7 @@ python build.py
 python -m http.server 4173 -d dist
 ```
 
-V8 阅读结构和页面由 `edition_v8.py` 生成，入口为 `build.py`。旧版内容和图册沿用各版本的模板，六份指定中文文本保存在 `content/fulltexts.json`。阅读样式和交互资源在 `dist/`。
+阅读页面由 `build.py` 生成。六条主线的原创内容在 `content/connections-v9.json`，页面装配在 `edition_v9.py`，六份指定中文文本在 `content/fulltexts.json`。图册、清读版、样式和互动沿用相关版本模板。
 
 推送 `main` 自动发布 GitHub Pages 和 Surge。Vercel 可在链接原项目的目录中，按 [镜像发布任务](.github/workflows/mirrors.yml) 将检验过的 `dist` 打包后执行 `vercel deploy --prebuilt --prod`。要启用 Vercel 自动发布，需在 GitHub Actions Secrets 中配置有效的 `VERCEL_TOKEN`，并将 Actions Variable `VERCEL_AUTODEPLOY` 设为 `true`。
 

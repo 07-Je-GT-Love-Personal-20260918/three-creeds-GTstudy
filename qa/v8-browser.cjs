@@ -5,7 +5,7 @@ const {chromium} = require('../../.task-tools/node_modules/playwright');
 const files = [
   'index.html','apostles-study.html','nicene-study.html','athanasian-study.html','compare.html',
   'atlas.html','background.html','memorize.html','library.html',
-  'reader-apostles.html','reader-nicene.html','reader-athanasian.html','sources.html',
+  'reader-apostles.html','reader-nicene.html','reader-athanasian.html','sources.html','connections.html',
 ];
 const base = process.argv[2] || 'http://127.0.0.1:4188/';
 const report = process.argv[3];
@@ -32,13 +32,19 @@ async function main() {
         const layout=await page.evaluate(()=>{
           const viewport=document.documentElement.clientWidth;
           const header=document.querySelector('.r8-header');
-          return {viewport,scroll:document.documentElement.scrollWidth,top:header.scrollWidth,
+          const nav = [...header.querySelectorAll('.r8-primary a')].map(link => {
+            const text=link.querySelector('span').getBoundingClientRect();
+            const card=link.getBoundingClientRect();
+            return text.left>=card.left-1 && text.right<=card.right+1;
+          });
+          return {viewport,scroll:document.documentElement.scrollWidth,top:header.scrollWidth,nav,
             header:header.clientWidth,title:document.title,
             panels:[...document.querySelectorAll('.r8-sidebar:not([hidden]), .corner-nav-panel:not([hidden]), .scripture-panel:not([hidden])')]
               .filter(el=>el.getClientRects().length)
               .map(el=>{const {left,right,top,bottom}=el.getBoundingClientRect();return {left,right,top,bottom}})};
         });
-        assert(layout.scroll<=layout.viewport+1 && layout.top<=layout.header+1,JSON.stringify({width,height,label,layout}));
+        assert(layout.scroll<=layout.viewport+1 && layout.top<=layout.header+1 && layout.nav.every(Boolean),
+          JSON.stringify({width,height,label,layout}));
         for(const box of layout.panels) assert(box.left>=-1&&box.right<=layout.viewport+1&&box.top>=-1,JSON.stringify({label,box}));
       };
 
@@ -49,6 +55,7 @@ async function main() {
       }
       await goto('index.html');
       assert.equal(await page.locator('.r8-lesson').count(),3);
+      assert.equal(await page.locator('#themes .r9-topic').count(),6);
       assert.equal(await page.locator('.clause').count(),0);
       assert.equal(await page.locator('#panorama .r8-cta').getAttribute('href'),'apostles-study.html');
       await page.locator('[data-r8-settings]').click();
@@ -100,6 +107,33 @@ async function main() {
       await page.locator('[data-gt-preset="core"]').click();
       assert.equal(await thesis.textContent(),original);
       assert(await thesis.locator('.note-bold.note-fill').count());
+      const directory = page.locator('#r8-directory');
+      if (!(await directory.isVisible())) await page.locator('[data-r8-toc]').click();
+      await directory.getByRole('button',{name:'全部',exact:true}).click();
+      assert.equal(await directory.locator('[data-r9-branch]:not([open])').count(),0);
+      await directory.getByRole('button',{name:'章节',exact:true}).click();
+      assert.equal(await directory.locator('[data-r9-branch][open]').count(),0);
+      await directory.getByRole('button',{name:'一级',exact:true}).click();
+      assert.equal(await directory.locator('nav > details[open]').count(),0);
+      await fit('directory levels');
+      await goto('connections.html#thread-son');
+      assert.equal(await page.locator('.r9-route').count(),6);
+      assert.equal(await page.locator('.r9-comparison blockquote').count(),18);
+      assert((await page.locator('.r9-route a.scripture-ref').count())>=18);
+      for (const id of ['son-bible','son-history','son-creeds','son-covenant']) {
+        const step=page.locator('[data-r9-step="'+id+'"]');
+        await step.click();
+        assert.equal(await step.getAttribute('aria-pressed'),'true');
+        assert.equal(await page.locator('#'+id).getAttribute('data-r9-selected'),'');
+        await fit('study route '+id);
+      }
+      const recall=page.locator('#thread-son .r9-recall');
+      for (let i=0;i<3;i++) {
+        await recall.locator('summary').click();
+        assert(await recall.locator('p').isVisible());
+        await fit('recall open');
+        await recall.locator('summary').click();
+      }
       await goto('nicene-study.html#lab-nicene');
       await page.locator('[data-version="1"]').click();
       assert(await page.locator('[data-version-note="1"]').isVisible());
@@ -131,7 +165,7 @@ async function main() {
         await page.locator('.v5-film summary').click();
       }
       assert.deepEqual(errors,[]);
-      results.push({width,height,pages:files.length,expandRepeats:3,legacyBookmark:true,notes:true,scripture:true});
+      results.push({width,height,pages:files.length,expandRepeats:3,legacyBookmark:true,notes:true,scripture:true,directoryLevels:true,studyRoutes:true});
       await context.close();
       console.log('PASS '+width+'×'+height);
     }

@@ -38,7 +38,7 @@ PILLARS = (
     ("终局", "基督再来审判，死人复活，神与他的子民同住。", "林前15:20–23；启21:1–5"),
 )
 NAV = (
-    ("index.html", "学习首页", "home"), ("compare.html", "三经对读", "scale"),
+    ("index.html", "首页", "home"), ("connections.html", "经文主线", "spark"), ("compare.html", "三经对读", "scale"),
     ("atlas.html", "历史图册", "map"), ("memorize.html", "背诵", "book"),
 )
 CSS = ("styles.css","v2.css","study.css","v4.css","v5.css","v6.css","gt7.css","reading-v8.css")
@@ -98,18 +98,30 @@ def chrome(page, directory=True, library=False):
             + ('<button type="button" id="lib-print">打印</button>' if library else '') + '</div></header>')
 
 
-def side(page, local=()):
+def side(page, local=(), subsections=None):
     primary = "".join(f'<a href="{key}-study.html"{" aria-current=page" if page==key+"-study.html" else ""}>{glyph(meta[4])}{meta[0]}</a>'
                       for key,meta in CREEDS.items())
-    other = (("compare.html","三经对读"),("atlas.html","历史地图"),("memorize.html","背诵工坊"),
+    other = (("connections.html","经文与信经"),("compare.html","三经对读"),("atlas.html","历史地图"),("memorize.html","背诵工坊"),
              ("background.html","圣经与圣约"),("library.html","六份原典"))
     aux = "".join(f'<a href="{url}"{" aria-current=page" if page==url else ""}>{name}</a>' for url,name in other)
-    local_html = ''.join(f'<a href="#{E(ident)}">{E(name)}</a>' for ident,name in local)
-    contents=f'<details open><summary>本页章节</summary>{local_html}</details>' if local else ""
+    local_html = []
+    for ident,name in local:
+        items = (subsections or {}).get(ident, ())
+        if items:
+            nested = ''.join(f'<a href="#{E(item_id)}">{E(title)}</a>' for item_id,title in items)
+            local_html.append(f'<details data-r9-branch="{E(ident)}"><summary>{E(name)}</summary>'
+                              f'<a href="#{E(ident)}">分组起点</a>{nested}</details>')
+        else:
+            local_html.append(f'<a href="#{E(ident)}">{E(name)}</a>')
+    contents=f'<details open><summary>本页章节</summary>{"".join(local_html)}</details>' if local else ""
     return ('<aside class="r8-sidebar" id="r8-directory"><div class="r8-side-head"><b>目录</b>'
             '<button type="button" data-r8-close aria-label="关闭目录">×</button></div>'
             '<input class="r8-search" type="search" placeholder="查找条目…" aria-label="搜索信经条目" data-r8-search>'
             '<div class="r8-results" data-r8-results aria-live="polite" hidden></div>'
+            '<div class="r9-toc-tools" role="group" aria-label="目录展开层级">'
+            '<button type="button" data-r9-toc-level="main">一级</button>'
+            '<button type="button" data-r9-toc-level="chapters">章节</button>'
+            '<button type="button" data-r9-toc-level="all">全部</button></div>'
             f'<nav aria-label="阅读目录"><details open><summary>三篇深读</summary>{primary}</details>'
             +contents+f'<details><summary>专题与原典</summary>{aux}</details></nav></aside>')
 
@@ -160,11 +172,11 @@ def scripts(names):
     return "".join(f'<script src="{name}.js?v=8" defer></script>' for name in names)
 
 
-def standard(old,page,title,content,local=(),extra_scripts=(),data=""):
+def standard(old,page,title,content,local=(),extra_scripts=(),data="",subsections=None):
     styles = bounds(old,"div",r'class="study-tools\b')
     preferences = old[styles[0]:styles[1]] if styles else ""
     body=(head(title)+f'<body class="r8 r8-reading" data-route="{page}"><a class="skip" href="#main">跳到正文</a>'
-          +chrome(page)+f'<div class="r8-shell">{side(page,local)}<main id="main" class="r8-main">'
+          +chrome(page)+f'<div class="r8-shell">{side(page,local,subsections)}<main id="main" class="r8-main">'
           +content+preferences+footer()+'</main></div>'+overlays(old)+data
           +scripts(("study","v4","v5","v6","gt7","reading-v8",*extra_scripts))+'</body></html>')
     return reframe_settings(body)
@@ -187,12 +199,14 @@ def home(old):
              '<path d="M200 105h24m-24 10h24"/><path d="m301 45 8 3v7c0 6-8 10-8 10s-8-4-8-10v-7zm-4 11 2 2 5-5"/></g></svg></div>')
     main = ('<div class="r8-hero" id="top"><div class="r8-hero-copy"><p class="r8-kicker">欧陆改革宗 · 信经深读</p><h1>三大信经</h1>'
             '<p>沿着圣经的救恩历史，读懂教会为何认信父、子、圣灵，以及基督如何拯救我们。</p>'
-            f'<a class="r8-cta" href="#panorama">先读圣经全景 {glyph("arrow")}</a></div>{chart}</div>'
+            f'<div class="r9-hero-actions"><a class="r8-cta" href="#panorama">先读圣经全景 {glyph("arrow")}</a>'
+            f'<a href="#themes">按经文主题读 {glyph("arrow")}</a></div></div>{chart}</div>'
             '<section class="r8-path" id="plan"><h2>三篇深读</h2><div class="r8-lessons">'+cards+'</div></section>'
             '<section class="r8-section" id="panorama"><header><h2>从创造到新创造</h2><p>三份信经沿同一条救恩主线。圣经神学追踪应许怎样展开，圣约神学说明谁代表我们，以及神怎样把救恩赐给他的子民。</p></header>'
             + linked('<ol class="r8-bible-flow">'+flow+'</ol>')
             +f'<div class="r8-bridge"><a class="r8-cta" href="apostles-study.html">继续读《使徒信经》{glyph("arrow")}</a>'
             '<a href="background.html#covenant">读圣约背景</a></div></section>'
+            '<!-- GTstudy topic routes -->'
             '<section class="r8-section" id="tools"><h2>专题与原典</h2><div class="r8-quick">'+quick+f'<a href="library.html">{glyph("book")}<strong>六份原典</strong></a></div></section>')
     # The home has no note editor or map library, so its critical path uses only its own small script.
     settings=('<dialog id="r8-settings" class="r8-settings"><div class="r8-settings-head"><h2>阅读配色</h2>'
@@ -202,7 +216,7 @@ def home(old):
                        for key,label in (("forest","墨蓝纸页"),("ocean","雾海"),("violet","紫灰"),("amber","暖砂")))
               +'</div><button type="button" class="r8-secondary" data-r8-appearance>切换夜读</button></dialog>')
     return (head("三大信经深读",front=True)+'<body class="r8 r8-home"><a class="skip" href="#main">跳到正文</a>'+chrome("index.html")
-            +f'<div class="r8-shell">{side("index.html",(("plan","三篇深读"),("panorama","圣经全景"),("tools","专题与原典")))}<main id="main" class="r8-main">'
+            +f'<div class="r8-shell">{side("index.html",(("plan","三篇深读"),("panorama","圣经全景"),("themes","六条经文主线"),("tools","专题与原典")))}<main id="main" class="r8-main">'
             +main+footer()+"</main></div>"+settings+node(old,"aside","scripture-panel")+dock(old)+scripts(("v6","reading-v8"))+"</body></html>")
 
 
@@ -232,11 +246,13 @@ def creed(old,key):
     for title,start in SECTIONS[key]:
         groups.append((title,start,next(i for i,x in enumerate(articles) if x[0]==start)))
     modules=[]
+    directory={}
     for i,(label,_,start) in enumerate(groups):
         stop=groups[i+1][2] if i+1<len(groups) else len(articles)
         rows="".join(f'<details class="r8-clause clause theme-{key}" id="{ident}"><summary><span class="r8-range">{num}</span>'
                      f'<h3>{title}</h3></summary>{body}</details>' for ident,title,num,body in articles[start:stop])
         modules.append(f'<section id="part-{i+1}" class="r8-passage-group"><h3>{label}</h3>{rows}</section>')
+        directory[f"part-{i+1}"] = [(ident, re.sub(r"<[^>]*>","",title).split("：",1)[0]) for ident,title,_,_ in articles[start:stop]]
     guide_span=bounds(section,"figure",r'class="creed-illustration"')
     guide=section[guide_span[0]:section.index(original)]
     map_span=bounds(section,"section",r'class="gt7-memory"')
@@ -258,7 +274,7 @@ def creed(old,key):
             + f'<section class="r8-section"><h2>接着读</h2><div class="r8-quick">{previous}<a href="compare.html">{glyph("scale")}三经对读</a></div></section>')
     local=((key,"先读懂这份信经"),("clauses","逐条解读"))+tuple((f"part-{i+1}",g[0]) for i,g in enumerate(groups))+(
         ("lab-"+key,"互动图解"),("original-"+key,"完整原文"))
-    return standard(old,page,name,matter,local)
+    return standard(old,page,name,matter,local,subsections=directory)
 
 
 def retained(source,page):

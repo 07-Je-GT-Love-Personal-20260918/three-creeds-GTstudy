@@ -1,23 +1,18 @@
 {
-  "version": "8.0.0",
-  "edition": "three-creeds-20261202-v8-GTstudy",
+  "version": "9.0.0",
+  "edition": "three-creeds-20261202-v9-GTstudy",
   "date": "2026-12-02",
   "repositoryId": 1423064988,
   "repository": "https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy",
   "githubPagesUrl": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/",
-  "surgeUrl": "https://three-creeds-20261202-v8-gtstudy.surge.sh/",
-  "vercelUrl": "https://three-creeds-20261202-v8-gtstudy.vercel.app/",
-  "vercelStatus": "Published via authenticated CLI and verified without sign-in. GitHub automation for Vercel remains disabled.",
+  "surgeUrl": "https://three-creeds-20261202-v9-gtstudy.surge.sh/",
+  "vercelUrl": "https://three-creeds-20261202-v9-gtstudy.vercel.app/",
+  "vercelStatus": "Pending V9 publication",
   "releasePreserved": "v2.0.0-20261017-preserved-20261021",
-  "status": "Published and verified on GitHub Pages, Surge, and Vercel",
-  "verifiedDate": "2026-12-02",
-  "deployedCommit": "aee6f903f72baa6fa6dec6acb9bebbf371ea32c2",
-  "githubPagesRunId": 46783166582,
-  "surgeRunId": 46783166561,
-  "vercelDeploymentId": "dpl_DzJEb9kkPsuRpsXyM4ei9Q4qzbdR",
-  "releaseTag": "v8.0.0-20261202",
+  "status": "Pending V9 publication",
+  "releaseTag": "v9.0.0-20261202",
   "sourceAudit": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "liveUrls": 155,
     "sections": 232,
     "mismatches": 0
@@ -29,5 +24,6 @@
   "v4Preserved": "v4.0.0-20261024",
   "v5Preserved": "v5.0.0-20261114",
   "v6Preserved": "v6.0.0-20261130",
-  "v7Preserved": "v7.0.0-20261201"
+  "v7Preserved": "v7.0.0-20261201",
+  "v8Preserved": "v8.0.0-20261202"
 }

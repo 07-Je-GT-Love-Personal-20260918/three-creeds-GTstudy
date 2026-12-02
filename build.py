@@ -192,4 +192,6 @@ from edition_v7 import enrich_v7
 enrich_v7(ROOT)
 from edition_v8 import enrich_v8
 enrich_v8(ROOT)
+from edition_v9 import enrich_v9
+enrich_v9(ROOT)
 print(f'Built {len(html):,} characters; 38 commentary units; {len(ids)} unique anchors.')

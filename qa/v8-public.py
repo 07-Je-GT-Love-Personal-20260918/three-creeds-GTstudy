@@ -1,4 +1,4 @@
-"""Compare V8 public files and all CCI original blocks with the workspace build."""
+"""Compare public files and all CCI original blocks with the workspace build."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import argparse
@@ -14,10 +14,11 @@ OUTPUT = ROOT / "dist"
 metadata = json.loads((ROOT / "deployment.json").read_text(encoding="utf-8"))
 source = json.loads((ROOT / "content/fulltexts.json").read_text(encoding="utf-8"))["documents"]
 hosts = [metadata[name] for name in ("githubPagesUrl","surgeUrl","vercelUrl")]
+release = metadata["version"].split(".")[0]
 files = [""] + [path.name for path in sorted(OUTPUT.glob("*.html"))] + [
     "reading-v8.css","site-v8.css","reading-v8.js","bookmarks-v8.js","memorize-v8.js","study.js","v6.js","search-v8.json",
     "assets/creed-story-apostles.svg","assets/creed-story-nicene.svg","assets/creed-story-athanasian.svg",
-    "media/creeds-24s.mp4","media/creeds-poster.webp",
+    "media/creeds-24s.mp4","media/creeds-poster.webp","connections-v9.css","connections-v9.js",
 ]
 
 
@@ -70,7 +71,7 @@ def main():
     with ThreadPoolExecutor(max_workers=7) as pool:
         rows=list(pool.map(verify,((host,path) for host in selected for path in files)))
     if not args.local:
-        (ROOT/"qa/v8-public-report.json").write_text(json.dumps(rows,indent=2)+"\n",encoding="utf-8")
+        (ROOT/f"qa/v{release}-public-report.json").write_text(json.dumps(rows,indent=2)+"\n",encoding="utf-8")
     print(f"Verified {len(files)} files on {len(selected)} source(s); 232 CCI library units and six complete creed renderings each")
 
 

@@ -2,6 +2,7 @@ const {chromium} = require('../../.task-tools/node_modules/playwright');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const metadata = require('../deployment.json');
+const release = metadata.version.split('.')[0];
 
 async function main() {
   const browser=await chromium.launch({channel:'msedge',headless:true});
@@ -45,10 +46,17 @@ async function main() {
       await checkSource('1-2');
       await verseAnchor(2,2).waitFor({state:'attached'});
       assert.equal(await verseAnchor(2,3).count(),0);
+      await go('connections.html#thread-creation');
+      const creation=page.locator('#creation-bible a.scripture-ref[data-book="GEN"]').first();
+      await creation.click();
+      await checkSource('1-3');
+      await verseAnchor(1,3).waitFor({state:'attached'});
+      await creation.click();
+      assert(await panel.isHidden());
       await page.close();
-      return {base,single:'ROM 9:11',range:'1JN 1:5–2:2',actualText:true,toggle:true};
+      return {base,single:'ROM 9:11',range:'1JN 1:5–2:2',studyRoute:'GEN 1:1–3',actualText:true,toggle:true};
     }));
-    fs.writeFileSync('qa/v8-scripture-report.json',JSON.stringify(verified,null,2)+'\n');
+    fs.writeFileSync('qa/v'+release+'-scripture-report.json',JSON.stringify(verified,null,2)+'\n');
     console.log('Actual RCUV text verified on all three hosts');
   } finally {
     await browser.close();
