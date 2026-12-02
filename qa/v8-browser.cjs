@@ -50,6 +50,7 @@ async function main() {
       await goto('index.html');
       assert.equal(await page.locator('.r8-lesson').count(),3);
       assert.equal(await page.locator('.clause').count(),0);
+      assert.equal(await page.locator('#panorama .r8-cta').getAttribute('href'),'apostles-study.html');
       await page.locator('[data-r8-settings]').click();
       for (const palette of ['ocean','violet','amber','forest']) {
         await page.locator('[data-r8-home-palette="'+palette+'"]').click();

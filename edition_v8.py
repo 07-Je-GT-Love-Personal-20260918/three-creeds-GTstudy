@@ -191,7 +191,8 @@ def home(old):
             '<section class="r8-path" id="plan"><h2>三篇深读</h2><div class="r8-lessons">'+cards+'</div></section>'
             '<section class="r8-section" id="panorama"><header><h2>从创造到新创造</h2><p>三份信经沿同一条救恩主线。圣经神学追踪应许怎样展开，圣约神学说明谁代表我们，以及神怎样把救恩赐给他的子民。</p></header>'
             + linked('<ol class="r8-bible-flow">'+flow+'</ol>')
-            +'<p class="r8-bridge"><a href="background.html#covenant">读圣约背景</a><a href="compare.html">对读三份信经</a></p></section>'
+            +f'<div class="r8-bridge"><a class="r8-cta" href="apostles-study.html">继续读《使徒信经》{glyph("arrow")}</a>'
+            '<a href="background.html#covenant">读圣约背景</a></div></section>'
             '<section class="r8-section" id="tools"><h2>专题与原典</h2><div class="r8-quick">'+quick+f'<a href="library.html">{glyph("book")}<strong>六份原典</strong></a></div></section>')
     # The home has no note editor or map library, so its critical path uses only its own small script.
     settings=('<dialog id="r8-settings" class="r8-settings"><div class="r8-settings-head"><h2>阅读配色</h2>'
