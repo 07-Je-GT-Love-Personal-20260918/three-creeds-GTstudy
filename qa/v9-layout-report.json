@@ -1,0 +1,93 @@
+{
+  "base": "http://127.0.0.1:4194/",
+  "results": [
+    {
+      "width": 320,
+      "height": 700,
+      "pages": 14,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "pages": 14,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true
+    },
+    {
+      "width": 430,
+      "height": 900,
+      "pages": 14,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true
+    },
+    {
+      "width": 667,
+      "height": 375,
+      "pages": 14,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true
+    },
+    {
+      "width": 768,
+      "height": 850,
+      "pages": 14,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true
+    },
+    {
+      "width": 1024,
+      "height": 820,
+      "pages": 14,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "pages": 14,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true
+    },
+    {
+      "width": 1920,
+      "height": 1050,
+      "pages": 14,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true
+    }
+  ]
+}

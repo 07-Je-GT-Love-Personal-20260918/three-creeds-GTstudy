@@ -22,7 +22,9 @@ async function main() {
       const page = await context.newPage();
       const errors=[];
       page.on('pageerror',error=>errors.push(error.message+' at '+page.url()));
-      await page.route('https://bible.fhl.net/**', route=>route.fulfill({contentType:'text/html',body:'<p>RCUV browser test</p>'}));
+      if (!base.startsWith('https:')) {
+        await page.route('https://bible.fhl.net/**', route=>route.fulfill({contentType:'text/html',body:'<p>RCUV browser test</p>'}));
+      }
       const goto=async(path)=> {
         const response=await page.goto(base+path,{waitUntil:'domcontentloaded',timeout:45000});
         assert(response?.ok() || (!response && path.includes('#')),path);

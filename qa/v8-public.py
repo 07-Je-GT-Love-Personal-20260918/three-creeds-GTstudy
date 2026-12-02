@@ -2,10 +2,14 @@
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import argparse
+import gzip
 import hashlib
+from http.client import IncompleteRead
 import json
 import re
-from urllib.request import urlopen
+from time import sleep
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
 
@@ -53,9 +57,21 @@ def verify(job):
     local = (OUTPUT / file).read_bytes()
     if host == "local":
         return {"url":file,"originalUnits":originals(file,local)}
-    with urlopen(host+path,timeout=25) as response:
-        remote = response.read()
-        status = response.status
+    url = host+path
+    request = Request(url,headers={"Accept-Encoding":"gzip"})
+    for attempt in range(3):
+        try:
+            with urlopen(request,timeout=20) as response:
+                remote = response.read()
+                if response.headers.get("Content-Encoding") == "gzip":
+                    remote = gzip.decompress(remote)
+                status = response.status
+        except (URLError, TimeoutError, IncompleteRead, EOFError, gzip.BadGzipFile) as error:
+            if attempt == 2 or (isinstance(error,HTTPError) and error.code < 500):
+                raise RuntimeError(f"Unable to verify {url}") from error
+            sleep(attempt+1)
+        else:
+            break
     if not file.endswith((".mp4",".webp")):
         local,remote = (part.replace(b"\r\n",b"\n") for part in (local,remote))
     assert status == 200 and local == remote, (host,file,status,len(local),len(remote))
@@ -68,7 +84,7 @@ def main():
     cli.add_argument("--local",action="store_true")
     args=cli.parse_args()
     selected=["local"] if args.local else hosts
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         rows=list(pool.map(verify,((host,path) for host in selected for path in files)))
     if not args.local:
         (ROOT/f"qa/v{release}-public-report.json").write_text(json.dumps(rows,indent=2)+"\n",encoding="utf-8")

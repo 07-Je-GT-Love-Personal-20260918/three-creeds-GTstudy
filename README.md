@@ -6,9 +6,9 @@
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
-| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 见部署记录 |
-| Surge | https://three-creeds-20261202-v9-gtstudy.surge.sh/ | 见部署记录 |
-| Vercel | https://three-creeds-20261202-v9-gtstudy.vercel.app/ | 见部署记录 |
+| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-02 已核对 |
+| Surge | https://three-creeds-20261202-v9-gtstudy.surge.sh/ | 2026-12-02 已核对 |
+| Vercel | https://three-creeds-20261202-v9-gtstudy.vercel.app/ | 2026-12-02 已核对 |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
@@ -20,6 +20,13 @@
 - 首页把六条主线布置成可跳转的图标地图。深读页和主题页的目录可切换一级、章节与全部，随阅读高亮当前位置。保留四套配色、夜读、背诵、个人标记、历史图册和三份清读原文。
 - 两个全书导览的结构与交互研究见 [参考站研读记录](qa/v9-reference-review.md)。指定中文引文从 CCI 原典逐字抽取并在构建时验证。
 - [V8 固定恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v8.0.0-20261202)保留上一版源码与验收。V9 部署状态见 [deployment.json](deployment.json)。
+
+### V9 验收 · 2026-12-02
+
+- 14 页在 Edge 的八种视口测试，范围从 320×700 到 1920×1050。复测顶部标签边界、三级目录、四步串读、笔记和闭卷回想。图册实测短片播放及在线底图不可达时读本地地图。[本地布局](qa/v9-layout-report.json) · [Pages](qa/v9-pages-report.json) · [Surge](qa/v9-surge-report.json) · [Vercel](qa/v9-vercel-report.json)
+- 三站各比较 30 项文件。重新核查 CCI 155 个来源页面，指定中文正文 232 个文本单元在忽略排版空白后零差异。18 段短引在构建时逐字核验，主题页的 15 个 CCI 资料链接另外核验。[公开文件](qa/v9-public-report.json) · [CCI 核验](qa/v9-source-recheck.json)
+- 三站均实测《和合本修订版 2010》弹窗。覆盖【罗9:11】、【约壹1:5—2:2】跨章和主题页的【创1:1–3】。[经文弹窗](qa/v9-scripture-report.json)
+- 三站构建对应提交 `fb15647`。GitHub Pages 在同一提交第二次发布成功，Surge 由仓库自动发布，Vercel 经已登录命令行发布。[部署记录](deployment.json) · [V9 固定源码与验收](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v9.0.0-20261202)
 
 ## V8 · 2026-12-02
 

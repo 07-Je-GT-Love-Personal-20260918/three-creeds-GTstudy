@@ -1,0 +1,26 @@
+[
+  {
+    "base": "https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/",
+    "single": "ROM 9:11",
+    "range": "1JN 1:5–2:2",
+    "studyRoute": "GEN 1:1–3",
+    "actualText": true,
+    "toggle": true
+  },
+  {
+    "base": "https://three-creeds-20261202-v9-gtstudy.surge.sh/",
+    "single": "ROM 9:11",
+    "range": "1JN 1:5–2:2",
+    "studyRoute": "GEN 1:1–3",
+    "actualText": true,
+    "toggle": true
+  },
+  {
+    "base": "https://three-creeds-20261202-v9-gtstudy.vercel.app/",
+    "single": "ROM 9:11",
+    "range": "1JN 1:5–2:2",
+    "studyRoute": "GEN 1:1–3",
+    "actualText": true,
+    "toggle": true
+  }
+]
