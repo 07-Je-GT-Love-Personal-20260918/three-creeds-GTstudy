@@ -1,0 +1,31 @@
+{
+  "base": "https://three-creeds-20261203-v10-gtstudy.vercel.app/",
+  "results": [
+    {
+      "width": 390,
+      "height": 844,
+      "pages": 15,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true,
+      "workshop": true,
+      "contextualDirectory": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "pages": 15,
+      "expandRepeats": 3,
+      "legacyBookmark": true,
+      "notes": true,
+      "scripture": true,
+      "directoryLevels": true,
+      "studyRoutes": true,
+      "workshop": true,
+      "contextualDirectory": true
+    }
+  ]
+}
