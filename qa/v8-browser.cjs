@@ -5,7 +5,7 @@ const {chromium} = require('../../.task-tools/node_modules/playwright');
 const files = [
   'index.html','apostles-study.html','nicene-study.html','athanasian-study.html','compare.html',
   'atlas.html','background.html','memorize.html','library.html',
-  'reader-apostles.html','reader-nicene.html','reader-athanasian.html','sources.html','connections.html',
+  'reader-apostles.html','reader-nicene.html','reader-athanasian.html','sources.html','connections.html','discernment.html',
 ];
 const base = process.argv[2] || 'http://127.0.0.1:4188/';
 const report = process.argv[3];
@@ -34,7 +34,7 @@ async function main() {
         const layout=await page.evaluate(()=>{
           const viewport=document.documentElement.clientWidth;
           const header=document.querySelector('.r8-header');
-          const nav = [...header.querySelectorAll('.r8-primary a')].map(link => {
+          const nav = [...header.querySelectorAll('.r10-toplinks a')].map(link => {
             const text=link.querySelector('span').getBoundingClientRect();
             const card=link.getBoundingClientRect();
             return text.left>=card.left-1 && text.right<=card.right+1;
@@ -47,16 +47,22 @@ async function main() {
         });
         assert(layout.scroll<=layout.viewport+1 && layout.top<=layout.header+1 && layout.nav.every(Boolean),
           JSON.stringify({width,height,label,layout}));
-        for(const box of layout.panels) assert(box.left>=-1&&box.right<=layout.viewport+1&&box.top>=-1,JSON.stringify({label,box}));
+        for(const box of layout.panels) assert(box.left>=-1&&box.right<=layout.viewport+1&&box.top>=-1&&box.bottom<=height+1,JSON.stringify({label,box}));
       };
 
       for (const file of files) {
         await goto(file);
         assert.equal(await page.locator('main h1').count(),1,file);
+        assert.equal(await page.locator('.r8-header [data-r8-toc]').count(),1,file);
         await fit(file);
       }
       await goto('index.html');
-      assert.equal(await page.locator('.r8-lesson').count(),3);
+      assert.equal(await page.locator('.r10-creed').count(),3);
+      assert.equal(await page.locator('.r10-creed a[href^="reader-"]').count(),3);
+      const trigger=page.locator('[data-r8-toc]');
+      assert.equal((await trigger.textContent()).trim(),'');
+      assert((await trigger.boundingBox()).x<50);
+      assert(await page.locator('#r8-directory').isHidden());
       assert.equal(await page.locator('#themes .r9-topic').count(),6);
       assert.equal(await page.locator('.clause').count(),0);
       assert.equal(await page.locator('#panorama .r8-cta').getAttribute('href'),'apostles-study.html');
@@ -91,6 +97,7 @@ async function main() {
       await page.waitForURL('**/apostles-study.html#a01');
       assert.equal(await page.locator('details.r8-clause').count(),12);
       await page.waitForFunction(()=>document.querySelector('#a01').open);
+      assert.equal(await page.locator('#context-dossier .r10-stop').count(),4);
       for(let n=0;n<3;n++) {
         await page.locator('#a01 summary').first().click();
         assert.equal(await page.locator('#a01').evaluate(el=>el.open),false);
@@ -118,6 +125,20 @@ async function main() {
       await directory.getByRole('button',{name:'一级',exact:true}).click();
       assert.equal(await directory.locator('nav > details[open]').count(),0);
       await fit('directory levels');
+      await goto('discernment.html#case-eternal-son');
+      assert.equal(await page.locator('.r10-case').count(),6);
+      const evidence=page.locator('#case-eternal-son-analysis');
+      for(let i=0;i<3;i++){
+        await evidence.locator('summary').click();
+        assert.equal(await evidence.locator('.r10-argument li:visible').count(),3);
+        await fit('doctrine evidence');
+        if(i<2)await evidence.locator('summary').click();
+      }
+      await page.locator('[data-r8-toc]').click();
+      await page.locator('[data-r10-current] a[href="#case-eternal-son-analysis"]').waitFor();
+      await fit('contextual directory');
+      await page.keyboard.press('Escape');
+      assert(await page.locator('#r8-directory').isHidden());
       await goto('connections.html#thread-son');
       assert.equal(await page.locator('.r9-route').count(),6);
       assert.equal(await page.locator('.r9-comparison blockquote').count(),18);
@@ -167,7 +188,7 @@ async function main() {
         await page.locator('.v5-film summary').click();
       }
       assert.deepEqual(errors,[]);
-      results.push({width,height,pages:files.length,expandRepeats:3,legacyBookmark:true,notes:true,scripture:true,directoryLevels:true,studyRoutes:true});
+      results.push({width,height,pages:files.length,expandRepeats:3,legacyBookmark:true,notes:true,scripture:true,directoryLevels:true,studyRoutes:true,workshop:true,contextualDirectory:true});
       await context.close();
       console.log('PASS '+width+'×'+height);
     }

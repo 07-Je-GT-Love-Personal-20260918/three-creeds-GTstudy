@@ -7,23 +7,24 @@
   const layoutMenu = document.querySelector('#r8-directory');
   const toggle = document.querySelector('[data-r8-toc]');
   if (layoutMenu && toggle) {
+    const overlay = document.body.classList.contains('r10');
     const setMenu = (open, focus = false) => {
       layoutMenu.hidden = !open;
       toggle.setAttribute('aria-expanded',String(open));
       if (focus) (open ? layoutMenu.querySelector('[data-r8-close]') : toggle).focus({preventScroll:true});
     };
-    setMenu(!narrow.matches);
-    narrow.addEventListener('change',event=>setMenu(!event.matches));
+    setMenu(!overlay && !narrow.matches);
+    narrow.addEventListener('change',event=>{if(!overlay)setMenu(!event.matches)});
     toggle.addEventListener('click',()=>setMenu(layoutMenu.hidden,true));
     layoutMenu.querySelector('[data-r8-close]').addEventListener('click',()=>setMenu(false,true));
     layoutMenu.addEventListener('click',event=>{
-      if (narrow.matches && event.target.closest('a')) setMenu(false);
+      if ((overlay||narrow.matches) && event.target.closest('a')) setMenu(false);
     });
     document.addEventListener('keydown',event=>{
-      if (event.key==='Escape' && !layoutMenu.hidden && narrow.matches) setMenu(false,true);
+      if (event.key==='Escape' && !layoutMenu.hidden && (overlay||narrow.matches)) setMenu(false,true);
     });
     document.addEventListener('pointerdown',event=>{
-      if (narrow.matches && !layoutMenu.hidden && !layoutMenu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
+      if ((overlay||narrow.matches) && !layoutMenu.hidden && !layoutMenu.contains(event.target) && !toggle.contains(event.target)) setMenu(false);
     });
     const search=layoutMenu.querySelector('[data-r8-search]');
     const results=layoutMenu.querySelector('[data-r8-results]');

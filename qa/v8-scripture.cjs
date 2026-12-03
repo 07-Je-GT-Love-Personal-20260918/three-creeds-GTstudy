@@ -53,8 +53,15 @@ async function main() {
       await verseAnchor(1,3).waitFor({state:'attached'});
       await creation.click();
       assert(await panel.isHidden());
+      await go('discernment.html#case-creator-analysis');
+      const workshop=page.locator('#case-creator-analysis a.scripture-ref[data-book="JHN"]').first();
+      await workshop.click();
+      await checkSource('1-3');
+      await verseAnchor(1,3).waitFor({state:'attached'});
+      await workshop.click();
+      assert(await panel.isHidden());
       await page.close();
-      return {base,single:'ROM 9:11',range:'1JN 1:5–2:2',studyRoute:'GEN 1:1–3',actualText:true,toggle:true};
+      return {base,single:'ROM 9:11',range:'1JN 1:5–2:2',studyRoute:'GEN 1:1–3',workshop:'JHN 1:1–3',actualText:true,toggle:true};
     }));
     fs.writeFileSync('qa/v'+release+'-scripture-report.json',JSON.stringify(verified,null,2)+'\n');
     console.log('Actual RCUV text verified on all three hosts');

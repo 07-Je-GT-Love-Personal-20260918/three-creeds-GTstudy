@@ -23,6 +23,7 @@ files = [""] + [path.name for path in sorted(OUTPUT.glob("*.html"))] + [
     "reading-v8.css","site-v8.css","reading-v8.js","bookmarks-v8.js","memorize-v8.js","study.js","v6.js","search-v8.json",
     "assets/creed-story-apostles.svg","assets/creed-story-nicene.svg","assets/creed-story-athanasian.svg",
     "media/creeds-24s.mp4","media/creeds-poster.webp","connections-v9.css","connections-v9.js",
+    "reading-room-v10.css","reading-room-v10.js",
 ]
 
 

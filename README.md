@@ -1,18 +1,26 @@
-# 三大信经深读 · GTstudy V9
+# 三大信经深读 · GTstudy V10
 
-**three-creeds-20261202-v9-GTstudy** · 2026-12-02 · v9.0.0
+**three-creeds-20261203-v10-GTstudy** · 2026-12-03 · v10.0.0
 
 ## 公开部署
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
-| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-02 已核对 |
-| Surge | https://three-creeds-20261202-v9-gtstudy.surge.sh/ | 2026-12-02 已核对 |
-| Vercel | https://three-creeds-20261202-v9-gtstudy.vercel.app/ | 2026-12-02 已核对 |
+| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 见部署记录 |
+| Surge | https://three-creeds-20261203-v10-gtstudy.surge.sh/ | 见部署记录 |
+| Vercel | https://three-creeds-20261203-v10-gtstudy.vercel.app/ | 见部署记录 |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
 这是原仓库的重命名，编号仍为 **1423064988**；提交历史、权限、恢复标签与仓库密钥保留。稳定仓库名包含主题与GTstudy，部署版本名另含日期与版本号。
+
+## V10 · 2026-12-03
+
+- 首页先呈现三份信经。每份各有图标、记忆词、深读和清读入口。圣经全景、原有六条主线及延伸专题在三经之后。
+- 四套阅读主题重配。移除大横幅，左上保留无文字的全站目录图标，当前展开的条目移至目录首段。宽屏以横向并列和时间轨呈现，窄屏按关系换行。
+- 三篇深读增补十二个历史坐标、九个教义辨析和三一与道成肉身的并排图。新设「辨析工坊」，通过六道问题回查经文、古教会处境、圣约与联合信条。
+- 两个参考站本轮复核 114 个可访问页面。详见 [V10 复研记录](qa/v10-reference-review.md)。原有历史图册、实际地图、六份原典和三份清读版均可从全站目录进入。
+- [V9 固定恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v9.0.0-20261202)和 [本次部署记录](deployment.json)。
 
 ## V9 · 2026-12-02
 
@@ -129,6 +137,7 @@
 | atlas.html | 历史、地图、文化与五步故事 |
 | index.html | 圣经整体叙事、三份信经阅读路径与入口 |
 | connections.html | 六条经文主线、三经并读、圣约应用与闭卷回想 |
+| discernment.html | 六道教义辨析、论证与闭卷复述 |
 | apostles-study.html | 使徒信经的历史、圣约与逐条解读 |
 | nicene-study.html | 尼西亚信经的历史、圣约与逐条解读 |
 | athanasian-study.html | 亚他那修信经的历史、圣约与逐条解读 |
@@ -157,6 +166,7 @@
 | V7 · 2026-12-01 | 分级目录、可切换的图标记忆图、三个历史读图案例、快捷标记、单列导航及页末版本说明 |
 | V8 · 2026-12-02 | 十三页阅读架构、四套新主题、独立逐条解读及首页轻量化 |
 | V9 · 2026-12-02 | 六条经文主线、十八段信经原文短引、三级目录与主题图标地图 |
+| V10 · 2026-12-03 | 三经首屏、羊皮暖墨主题、当前板块置顶目录、十二历史坐标与辨析工坊 |
 
 [V2固定发布版及完整源码ZIP](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v2.0.0-20261017-preserved-20261021)。恢复说明见 `releases/v2-preserved-20261021.md`。建议从标签建立新分支，不覆盖未保存修改：
 

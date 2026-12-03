@@ -51,7 +51,7 @@ jobs:
       - run: python -W error build.py && python qa/check-build.py
       - name: Publish Surge
         run: |
-          npx --yes surge@0.44.6 ./dist three-creeds-20261202-v9-gtstudy.surge.sh
+          npx --yes surge@0.44.6 ./dist three-creeds-20261203-v10-gtstudy.surge.sh
           npx --yes surge@0.44.6 ./dist three-creeds-20261114-v5-gtstudy.surge.sh
           npx --yes surge@0.44.6 ./dist three-creeds-20261024-v4-gtstudy.surge.sh
           npx --yes surge@0.44.6 ./dist three-creeds-20261021-v3-gtstudy.surge.sh
