@@ -23,7 +23,7 @@ files = [""] + [path.name for path in sorted(OUTPUT.glob("*.html"))] + [
     "reading-v8.css","site-v8.css","reading-v8.js","bookmarks-v8.js","memorize-v8.js","study.js","v6.js","search-v8.json",
     "assets/creed-story-apostles.svg","assets/creed-story-nicene.svg","assets/creed-story-athanasian.svg",
     "media/creeds-24s.mp4","media/creeds-poster.webp","connections-v9.css","connections-v9.js",
-    "reading-room-v10.css","reading-room-v10.js",
+    "reading-room-v10.css","reading-room-v10.js","original-reading-v11.css","original-reading-v11.js",
 ]
 
 
@@ -46,9 +46,12 @@ def originals(path, data):
         return checked
     if path.startswith("reader-") or path.endswith("-study.html"):
         key = path.removeprefix("reader-").removesuffix(".html").removesuffix("-study")
-        expected = next(doc["sections"][0]["text"] for doc in source if doc["key"] == key)
-        assert compact(soup.select_one(".original-body").get_text()) == compact(expected),path
-        return 1
+        expected = next(doc["sections"] for doc in source if doc["key"] == key)
+        bodies = soup.select("main .original-body")
+        assert len(bodies) == len(expected), (path,len(bodies),len(expected))
+        for i,(body,section) in enumerate(zip(bodies,expected,strict=True),1):
+            assert compact(body.get_text()) == compact(section["text"]), (path,i)
+        return len(expected)
     return 0
 
 
@@ -89,7 +92,7 @@ def main():
         rows=list(pool.map(verify,((host,path) for host in selected for path in files)))
     if not args.local:
         (ROOT/f"qa/v{release}-public-report.json").write_text(json.dumps(rows,indent=2)+"\n",encoding="utf-8")
-    print(f"Verified {len(files)} files on {len(selected)} source(s); 232 CCI library units and six complete creed renderings each")
+    print(f"Verified {len(files)} files on {len(selected)} source(s); all 232 CCI units in combined and individual readers")
 
 
 if __name__ == "__main__":

@@ -60,8 +60,15 @@ async function main() {
       await verseAnchor(1,3).waitFor({state:'attached'});
       await workshop.click();
       assert(await panel.isHidden());
+      await go('reader-heidelberg.html#heidelberg-1');
+      const original=page.locator('#heidelberg-1 .original-body a.scripture-ref[data-book="ROM"][data-chapter="14"]').first();
+      await original.click();
+      await checkSource('7-9');
+      await verseAnchor(14,9).waitFor({state:'attached'});
+      await original.click();
+      assert(await panel.isHidden());
       await page.close();
-      return {base,single:'ROM 9:11',range:'1JN 1:5–2:2',studyRoute:'GEN 1:1–3',workshop:'JHN 1:1–3',actualText:true,toggle:true};
+      return {base,single:'ROM 9:11',range:'1JN 1:5–2:2',studyRoute:'GEN 1:1–3',workshop:'JHN 1:1–3',original:'ROM 14:7–9',actualText:true,toggle:true};
     }));
     fs.writeFileSync('qa/v'+release+'-scripture-report.json',JSON.stringify(verified,null,2)+'\n');
     console.log('Actual RCUV text verified on all three hosts');

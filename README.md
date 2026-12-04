@@ -1,18 +1,25 @@
-# 三大信经深读 · GTstudy V10
+# 三大信经深读 · GTstudy V11
 
-**three-creeds-20261203-v10-GTstudy** · 2026-12-03 · v10.0.0
+**three-creeds-20261204-v11-GTstudy** · 2026-12-04 · v11.0.0
 
 ## 公开部署
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
-| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-03 已核对 |
-| Surge | https://three-creeds-20261203-v10-gtstudy.surge.sh/ | 2026-12-03 已核对 |
-| Vercel | https://three-creeds-20261203-v10-gtstudy.vercel.app/ | 2026-12-03 已核对 |
+| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 见部署记录 |
+| Surge | https://three-creeds-20261204-v11-gtstudy.surge.sh/ | 见部署记录 |
+| Vercel | https://three-creeds-20261204-v11-gtstudy.vercel.app/ | 见部署记录 |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
 这是原仓库的重命名，编号仍为 **1423064988**；提交历史、权限、恢复标签与仓库密钥保留。稳定仓库名包含主题与GTstudy，部署版本名另含日期与版本号。
+
+## V11 · 2026-12-04
+
+- 六份指定原文各有独立阅读页。三份信经按原有自然段定位，比利时按 37 条定位，海德堡按 52 主日及 129 问定位，多特按四部分及 63 个文本单元定位。原文、脚注与经文出处可连续阅读，条文目录可折叠。
+- 每篇结构图按自然段、条、问或文本单元的数量显示比例，点击可跳到对应原文。全篇与分段导读用可展开区呈现。原典总览加上三一与中保、称义与感恩、教会与圣礼三条对读路径。
+- 支持干净打印。指定中文正文可在六份独立页和原来的汇编库逐条核对。[CCI 核验](qa/v11-source-recheck.json) · [上线记录](deployment.json)
+- [V10 固定恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v10.0.0-20261203)保存此前源码和验收记录。
 
 ## V10 · 2026-12-03
 
@@ -154,6 +161,9 @@
 | reader-nicene.html | 尼西亚信经清洁阅读版 |
 | reader-athanasian.html | 亚他那修信经清洁阅读版 |
 | library.html | 六份正式原典完整展开 |
+| reader-belgic.html | 《比利时信条》37 条原文及分段导读 |
+| reader-heidelberg.html | 《海德堡要理问答》52 主日、129 问原文及分段导读 |
+| reader-dort.html | 《多特信经》四部分原文，含正面条文与驳谬 |
 | background.html | 圣经神学、圣约神学及三项联合信条互证 |
 | text-verification.json | 正文来源与校验信息 |
 | text-comparison.md | PDF与网页版本差异 |
@@ -173,6 +183,7 @@
 | V8 · 2026-12-02 | 十三页阅读架构、四套新主题、独立逐条解读及首页轻量化 |
 | V9 · 2026-12-02 | 六条经文主线、十八段信经原文短引、三级目录与主题图标地图 |
 | V10 · 2026-12-03 | 三经首屏、羊皮暖墨主题、当前板块置顶目录、十二历史坐标与辨析工坊 |
+| V11 · 2026-12-04 | 六篇独立全文、比例结构图、逐段导读和三条主题对读 |
 
 [V2固定发布版及完整源码ZIP](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v2.0.0-20261017-preserved-20261021)。恢复说明见 `releases/v2-preserved-20261021.md`。建议从标签建立新分支，不覆盖未保存修改：
 

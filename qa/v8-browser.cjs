@@ -6,6 +6,7 @@ const files = [
   'index.html','apostles-study.html','nicene-study.html','athanasian-study.html','compare.html',
   'atlas.html','background.html','memorize.html','library.html',
   'reader-apostles.html','reader-nicene.html','reader-athanasian.html','sources.html','connections.html','discernment.html',
+  'reader-belgic.html','reader-heidelberg.html','reader-dort.html',
 ];
 const base = process.argv[2] || 'http://127.0.0.1:4188/';
 const report = process.argv[3];
@@ -56,6 +57,31 @@ async function main() {
         assert.equal(await page.locator('.r8-header [data-r8-toc]').count(),1,file);
         await fit(file);
       }
+      await goto('library.html#readers');
+      assert.equal(await page.locator('.r11-shelf a').count(),6);
+      await page.locator('#lib-toc-toggle').click();
+      assert(await page.locator('#lib-toc').isVisible());
+      await fit('combined reader chapters');
+      await page.locator('#lib-toc-toggle').click();
+      assert(await page.locator('#lib-toc').isHidden());
+      await page.locator('.r11-shelf a[href="reader-heidelberg.html"]').click();
+      await page.waitForURL('**/reader-heidelberg.html');
+      assert.equal(await page.locator('[data-original-unit]').count(),129);
+      assert.equal(await page.locator('.r11-day').count(),52);
+      for(let time=0;time<3;time++){
+        await page.locator('.r11-inline-toc > details > summary').click();
+        await fit('all-text reader index');
+        await page.locator('.r11-inline-toc > details > summary').click();
+      }
+      await page.locator('.r11-legend a[href="#heidelberg-59"]').click();
+      await page.waitForURL('**/reader-heidelberg.html#heidelberg-59');
+      await page.locator('.r11-legend a[href="#heidelberg-59"][aria-current]').waitFor();
+      assert(await page.locator('#heidelberg-59 .original-body').isVisible());
+      await fit('original structure-map jump');
+      await goto('reader-nicene.html#nicene-p7');
+      assert.equal(await page.locator('main .original-body > p').count(),7);
+      assert(await page.locator('.r11-meter a[href="#nicene-p4"][aria-current]').count());
+      await fit('clean creed reader');
       await goto('index.html');
       assert.equal(await page.locator('.r10-creed').count(),3);
       assert.equal(await page.locator('.r10-creed a[href^="reader-"]').count(),3);

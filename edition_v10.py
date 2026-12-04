@@ -137,11 +137,11 @@ def header(page, old):
     is_library = page == 'library.html'
     controls = ''.join(f'<a href="{href}" aria-label="{label}"{" aria-current=page" if page==href else ""}>'
                        f'{glyph(icon)}<span>{label}</span></a>' for href,label,icon in (
-                           ("index.html","三经","home"),("compare.html","对读","scale"),("memorize.html","背诵","book")))
+                           ("index.html","三经","home"),("compare.html","对读","scale"),("memorize.html","背诵","book"),("library.html","原典","book")))
     options = (f'<button type="button" data-r8-settings aria-label="阅读设置" title="阅读设置" aria-haspopup="dialog">'
                f'{glyph("settings")}</button>') if settings else ''
     if is_library:
-        options += '<button type="button" id="lib-toc-toggle" aria-controls="lib-toc" aria-expanded="false">原典</button>'
+        options += '<button type="button" id="lib-toc-toggle" aria-controls="lib-toc" aria-expanded="false">章目</button>'
         options += '<button type="button" id="lib-print">打印</button>'
     return ('<header class="r8-header r10-header"><button type="button" class="r10-open" data-r8-toc '
             f'aria-label="全站目录" title="全站目录" aria-controls="r8-directory" aria-expanded="false">{glyph("menu")}</button>'
@@ -158,8 +158,8 @@ def improve_directory(page, html):
     menu=menu.replace('查找条目…','找信经、关键词或小节').replace('搜索信经条目','搜索全站目录')
     menu=menu.replace('<summary>专题与原典</summary>', '<summary>专题与原典</summary><a href="discernment.html">辨析工坊</a>'
                       '<a href="sources.html">来源与版本</a><a href="index.html#plan">三经概览</a>')
-    clean='<details><summary>三份清读原文</summary>'+''.join(f'<a href="reader-{key}.html">{name}</a>'
-           for key,(name,*_) in CREEDS.items())+'</details>'
+    readers=PAGE_TOC["library.html"]
+    clean='<details><summary>六份清读原文</summary>'+''.join(f'<a href="reader-{key}.html">{name}</a>' for key,name in readers)+'</details>'
     menu=menu.replace('</nav>',clean+'</nav>',1)
     if page == "index.html":
         menu=menu.replace('<a href="#tools">', '<a href="#workshop">六道辨析题</a><a href="#tools">')

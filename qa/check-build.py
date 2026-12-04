@@ -22,7 +22,7 @@ class Page(HTMLParser):
             if value:=props.get(key):self.refs.append(value)
 
 pages={p:Page(p) for p in out.glob('*.html')}
-assert len(pages)==15,len(pages)
+assert len(pages)==18,len(pages)
 for p,page in pages.items():
     for ref in page.refs:
         u=urlsplit(ref)
@@ -33,7 +33,11 @@ for p,page in pages.items():
         if u.fragment and path in pages:
             assert unquote(u.fragment) in pages[path].ids,(p.name,ref)
 assert {'evidence','visual-lesson','nasa-date','map-retry'}<=pages[out/'atlas.html'].ids
-assert 'v10.0' in (out/'index.html').read_text(encoding='utf-8')
+assert 'v11.0' in (out/'index.html').read_text(encoding='utf-8')
+corpus=json.loads((root/'content/fulltexts.json').read_text(encoding='utf-8'))['documents']
+for form in corpus[3:]:
+    name=form['key']
+    assert {f'{name}-{i}' for i in range(1,len(form['sections'])+1)}<=pages[out/f'reader-{name}.html'].ids
 routes=json.loads((root/'content/connections-v9.json').read_text(encoding='utf-8'))
 assert len(routes)==6
 assert {f'thread-{route["id"]}' for route in routes}<=pages[out/'connections.html'].ids
@@ -43,5 +47,5 @@ for key,dossier in workshop['dossiers'].items():
     assert len(dossier['stops'])==4 and {f'{key}-station-{i}' for i in range(1,5)}<=pages[out/f'{key}-study.html'].ids
 assert len(json.loads((root/'content/history-v5.json').read_text(encoding='utf-8'))['timeline'])==9
 assert (out/'media/creeds-24s.mp4').stat().st_size>10000
-print('Verified 15 pages, all local links, six study routes, six doctrine cases and twelve history stations.')
+print('Verified 18 pages, all local links, six independent originals, study routes, doctrine cases and history stations.')
 
