@@ -6,9 +6,9 @@
 
 | 平台 | 地址 | 状态 |
 | --- | --- | --- |
-| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 见部署记录 |
-| Surge | https://three-creeds-20261204-v11-gtstudy.surge.sh/ | 见部署记录 |
-| Vercel | https://three-creeds-20261204-v11-gtstudy.vercel.app/ | 见部署记录 |
+| GitHub Pages | https://07-je-gt-love-personal-20260918.github.io/three-creeds-GTstudy/ | 2026-12-04 已核对 |
+| Surge | https://three-creeds-20261204-v11-gtstudy.surge.sh/ | 2026-12-04 已核对 |
+| Vercel | https://three-creeds-20261204-v11-gtstudy.vercel.app/ | 2026-12-04 已核对 |
 
 源码仓库：https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy
 
@@ -20,6 +20,12 @@
 - 每篇结构图按自然段、条、问或文本单元的数量显示比例，点击可跳到对应原文。全篇与分段导读用可展开区呈现。原典总览加上三一与中保、称义与感恩、教会与圣礼三条对读路径。
 - 支持干净打印。指定中文正文可在六份独立页和原来的汇编库逐条核对。[CCI 核验](qa/v11-source-recheck.json) · [上线记录](deployment.json)
 - [V10 固定恢复点](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v10.0.0-20261203)保存此前源码和验收记录。
+
+### V11 验收 · 2026-12-04
+
+- 用八种 Edge 视口复测 18 页，覆盖 320×700 到 1920×1050。重复打开合订本目录和独立页条目，检查结构图、深链接与清读正文。打印模式实测保留海德堡 129 问全文，隐藏结构图和导读控件。[布局](qa/v11-layout-report.json) · [Pages](qa/v11-pages-report.json) · [Surge 原文与图解专项](qa/v11-surge-readers-report.json) · [Vercel](qa/v11-vercel-report.json)
+- 三站各核对 38 项构建文件。六份合订原文和六篇独立原文逐单元校验，共 232 个 CCI 单元。忽略排版空白，字词和标点一致。三站另实测《和合本修订版 2010》弹窗，包括海德堡第 1 问的【罗14:7–9】。[公开文件](qa/v11-public-report.json) · [原文复核](qa/v11-source-recheck.json) · [经文实测](qa/v11-scripture-report.json)
+- 网站构建提交为 `13e955f`。GitHub Pages 与 Surge 由仓库发布，Vercel 经已登录命令行发布。[上线记录](deployment.json) · [V11 固定源码与验收](https://github.com/07-Je-GT-Love-Personal-20260918/three-creeds-GTstudy/releases/tag/v11.0.0-20261204)
 
 ## V10 · 2026-12-03
 

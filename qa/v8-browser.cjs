@@ -184,11 +184,15 @@ async function main() {
         await recall.locator('summary').click();
       }
       await goto('nicene-study.html#lab-nicene');
-      await page.locator('[data-version="1"]').click();
+      const version=page.locator('[data-version="1"]');
+      await version.evaluate(button=>button.scrollIntoView({block:'center',behavior:'instant'}));
+      await version.click();
       assert(await page.locator('[data-version-note="1"]').isVisible());
       await fit('interactive version diagram');
       await goto('athanasian-study.html#lab-athanasian');
-      await page.locator('[data-term="christ"]').click();
+      const term=page.locator('[data-term="christ"]');
+      await term.evaluate(button=>button.scrollIntoView({block:'center',behavior:'instant'}));
+      await term.click();
       assert(await page.locator('[data-term-panel="christ"]').isVisible());
       await fit('two-natures diagram');
       await goto('memorize.html');

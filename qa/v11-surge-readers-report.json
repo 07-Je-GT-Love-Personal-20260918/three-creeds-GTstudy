@@ -1,0 +1,21 @@
+{
+  "base": "https://three-creeds-20261204-v11-gtstudy.surge.sh/",
+  "results": [
+    {
+      "width": 390,
+      "height": 844,
+      "independentOriginals": 6,
+      "units": 232,
+      "structureLinks": true,
+      "versionControl": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "independentOriginals": 6,
+      "units": 232,
+      "structureLinks": true,
+      "versionControl": true
+    }
+  ]
+}
